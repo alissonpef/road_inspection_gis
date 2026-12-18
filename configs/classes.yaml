@@ -1,0 +1,49 @@
+# Canonical defect taxonomy and dataset mappings (PRD Section 3.3)
+classes:
+  - id: 0
+    name: crack_longitudinal
+    super_class: crack
+    enabled: true
+    isp_weight: 1.0
+  - id: 1
+    name: crack_transverse
+    super_class: crack
+    enabled: true
+    isp_weight: 1.0
+  - id: 2
+    name: crack_alligator
+    super_class: crack
+    enabled: true
+    isp_weight: 3.0
+  - id: 3
+    name: pothole
+    super_class: pothole
+    enabled: true
+    isp_weight: 5.0
+  - id: 4
+    name: patch
+    super_class: patch
+    enabled: false  # P1/P2: enable only with >= 300 licensed instances (R-11)
+    isp_weight: 2.0
+
+super_classes:
+  - id: 0
+    name: crack
+  - id: 1
+    name: pothole
+  - id: 2
+    name: patch
+
+mappings:
+  rdd2022:
+    D00: crack_longitudinal
+    D10: crack_transverse
+    D20: crack_alligator
+    D40: pothole
+    # Unmapped labels (D43, D44, D50, etc.) are dropped per Section 3.3 Rule 1.
+  br_dnit:
+    crack: crack
+    pothole: pothole
+  pothole_d12:
+    pothole: pothole
+    Pothole: pothole

@@ -1,0 +1,16 @@
+# YOLO26m training config — RDD2022 Full (DGX isolated baseline, AGPL-3.0)
+model:
+  name: asfalto-detector
+  family: yolo_e2e
+  size: m
+  license: AGPL-3.0
+  weights: yolo26m.pt
+  img_size: 640
+data:
+  yolo_yaml: data/processed/rdd2022_full/yolo.yaml
+  split_manifest: data/splits/rdd2022_full/manifest.json
+training:
+  epochs: 100
+  batch_size: 16
+  seed: 42
+output_dir: artifacts/runs/det_yolo26_m_full

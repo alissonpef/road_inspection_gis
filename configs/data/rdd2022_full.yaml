@@ -1,0 +1,22 @@
+# RDD2022 Full (6 countries including Norway) dataset configuration (PRD Sections 3.1, 3.2, 6.2)
+dataset: rdd2022_full
+license: "CC BY-SA 4.0"
+countries:
+  - Japan
+  - India
+  - Czech
+  - United_States
+  - China_MotorBike
+  - Norway
+exclude:
+  - China_Drone  # aerial viewpoint
+raw_dir: data/raw/rdd2022
+processed_dir: data/processed/rdd2022_full
+splits_dir: data/splits/rdd2022_full
+seed: 42
+phash_hamming_threshold: 6
+ratios:
+  train: 0.80
+  val: 0.10
+  test: 0.10
+stratify_by: country

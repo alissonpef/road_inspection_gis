@@ -1,0 +1,10 @@
+# ONNX export and quantization configuration (PRD Sections 5.3, 6.6)
+opset: 17
+dynamic_axes: false  # static shapes in MVP for reliable DETR export (R-14)
+detector:
+  input_name: images
+  input_size: [512, 512]
+  parity_max_abs_diff: 1.0e-3
+  quantization:
+    mode: dynamic
+    max_delta_map50: 0.03

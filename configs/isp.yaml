@@ -1,0 +1,22 @@
+# Pavement Health Index (ISP) - proprietary visual index, NOT ASTM D6433 PCI
+definition: "Proprietary asfalto ISP v1 (not ASTM D6433 PCI)"
+segment_length_m: 50.0
+defect_buffer_m: 8.0
+min_score: 0.35
+lambda_decay: 0.15
+
+class_weights:
+  crack_longitudinal: 1.0
+  crack_transverse: 1.0
+  crack_alligator: 3.0
+  pothole: 5.0
+  patch: 2.0
+
+severity_factors:
+  low: 1.0
+  medium: 1.5
+  high: 2.0
+
+isp_classes:
+  good_min: 80.0
+  fair_min: 50.0

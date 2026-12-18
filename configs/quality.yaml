@@ -1,0 +1,8 @@
+# Image quality thresholds (PRD Section 5.7)
+# Image is resized to target_width before Laplacian variance calculation.
+target_width: 1024
+blur_min: 60.0
+brightness_min: 40.0
+brightness_max: 220.0
+saturated_pixel_threshold: 250
+saturated_max: 0.25

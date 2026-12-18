@@ -1,0 +1,59 @@
+# Registry of dataset sources, official URLs, licenses, and verified SHA-256 checksums.
+# Checksums are populated/verified automatically by `python -m asfalto.data.download`.
+sources:
+  rdd2022_japan:
+    dataset: rdd2022
+    country: Japan
+    url: https://bigdatacup.s3.ap-northeast-1.amazonaws.com/2022/CRDDC2022/RDD2022/Country_Specific_Data_CRDDC2022/RDD2022_Japan.zip
+    license: "CC BY-SA 4.0"
+    attribution: "RDD2022 (Arya et al., University of Tokyo Sekimoto Lab), CC BY-SA 4.0"
+    sha256: null
+    downloaded_at: null
+  rdd2022_india:
+    dataset: rdd2022
+    country: India
+    url: https://bigdatacup.s3.ap-northeast-1.amazonaws.com/2022/CRDDC2022/RDD2022/Country_Specific_Data_CRDDC2022/RDD2022_India.zip
+    license: "CC BY-SA 4.0"
+    attribution: "RDD2022 (Arya et al., University of Tokyo Sekimoto Lab), CC BY-SA 4.0"
+    sha256: null
+    downloaded_at: null
+  rdd2022_czech:
+    dataset: rdd2022
+    country: Czech
+    url: https://bigdatacup.s3.ap-northeast-1.amazonaws.com/2022/CRDDC2022/RDD2022/Country_Specific_Data_CRDDC2022/RDD2022_Czech.zip
+    license: "CC BY-SA 4.0"
+    attribution: "RDD2022 (Arya et al., University of Tokyo Sekimoto Lab), CC BY-SA 4.0"
+    sha256: null
+    downloaded_at: null
+  rdd2022_united_states:
+    dataset: rdd2022
+    country: United_States
+    url: https://bigdatacup.s3.ap-northeast-1.amazonaws.com/2022/CRDDC2022/RDD2022/Country_Specific_Data_CRDDC2022/RDD2022_United_States.zip
+    license: "CC BY-SA 4.0"
+    attribution: "RDD2022 (Arya et al., University of Tokyo Sekimoto Lab), CC BY-SA 4.0"
+    sha256: null
+    downloaded_at: null
+  rdd2022_china_motorbike:
+    dataset: rdd2022
+    country: China_MotorBike
+    url: https://bigdatacup.s3.ap-northeast-1.amazonaws.com/2022/CRDDC2022/RDD2022/Country_Specific_Data_CRDDC2022/RDD2022_China_MotorBike.zip
+    license: "CC BY-SA 4.0"
+    attribution: "RDD2022 (Arya et al., University of Tokyo Sekimoto Lab), CC BY-SA 4.0"
+    sha256: null
+    downloaded_at: null
+  rdd2022_norway:
+    dataset: rdd2022
+    country: Norway
+    url: https://bigdatacup.s3.ap-northeast-1.amazonaws.com/2022/CRDDC2022/RDD2022/Country_Specific_Data_CRDDC2022/RDD2022_Norway.zip
+    license: "CC BY-SA 4.0"
+    attribution: "RDD2022 (Arya et al., University of Tokyo Sekimoto Lab), CC BY-SA 4.0"
+    sha256: null
+    downloaded_at: null
+  br_dnit:
+    dataset: br_dnit
+    country: Brazil
+    url: https://data.mendeley.com/datasets/t576ydh9v8/4
+    license: "CC BY 4.0"
+    attribution: "Cracks and Potholes in Road Images (Passos et al. / DNIT), CC BY 4.0"
+    sha256: null
+    downloaded_at: null

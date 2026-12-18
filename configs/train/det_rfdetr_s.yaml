@@ -1,0 +1,33 @@
+# RF-DETR Small training config (DGX only, Apache-2.0)
+model:
+  name: asfalto-detector
+  family: rfdetr
+  size: small
+  license: Apache-2.0
+  pretrained_weights: rf-detr-small-coco
+  img_size: 512  # divisible by patch*windows for RF-DETR Small
+data:
+  train_coco: data/processed/rdd2022_mvp/train.json
+  val_coco: data/processed/rdd2022_mvp/val.json
+  test_coco: data/processed/rdd2022_mvp/test.json
+  br_test_coco: data/processed/br_dnit/test_det_super.json
+  split_manifest: data/splits/rdd2022_mvp/manifest.json
+  oversample_classes: [pothole, crack_alligator]
+  oversample_factor: 2
+training:
+  epochs: 50
+  batch_size: 16
+  lr: 1.0e-4
+  weight_decay: 1.0e-4
+  seed: 42
+  early_stop_metric: val_map50
+  early_stop_patience: 10
+  augmentations:
+    horizontal_flip_p: 0.5
+    vertical_flip_p: 0.0
+    brightness_contrast_limit: 0.2
+    gaussian_blur_p: 0.1
+    jpeg_quality_range: [60, 95]
+mlflow:
+  experiment: asfalto-detection
+output_dir: artifacts/runs/det_rfdetr_s

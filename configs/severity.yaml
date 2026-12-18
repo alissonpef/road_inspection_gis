@@ -1,0 +1,22 @@
+# Heuristic severity thresholds based on normalized bbox area (PRD Section 5.7)
+thresholds:
+  pothole:
+    medium_min: 0.005
+    high_min: 0.02
+  crack_alligator:
+    medium_min: 0.02
+    high_min: 0.08
+  crack_longitudinal:
+    medium_min: 0.01
+    high_min: 0.04
+  crack_transverse:
+    medium_min: 0.01
+    high_min: 0.04
+  patch:
+    medium_min: 0.02
+    high_min: 0.08
+
+factors:
+  low: 1.0
+  medium: 1.5
+  high: 2.0

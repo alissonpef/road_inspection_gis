@@ -1,0 +1,30 @@
+{
+  "type": "FeatureCollection",
+  "metadata": {
+    "name": "Rota Demo Sintetica — Av. Paulista (Sao Paulo, BR)",
+    "license": "ODbL (geometria aproximada para demonstracao sintetica)",
+    "synthetic": true
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Av. Paulista — Trecho Demo (~1.2 km)",
+        "road_type": "primary"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-46.656571, -23.561414],
+          [-46.655200, -23.562450],
+          [-46.653800, -23.563500],
+          [-46.652400, -23.564550],
+          [-46.651000, -23.565600],
+          [-46.649600, -23.566650],
+          [-46.648200, -23.567700],
+          [-46.646800, -23.568750]
+        ]
+      }
+    }
+  ]
+}
