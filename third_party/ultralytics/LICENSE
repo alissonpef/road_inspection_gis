@@ -1,0 +1,12 @@
+GNU AFFERO GENERAL PUBLIC LICENSE
+Version 3, 19 November 2007
+
+This directory contains isolated benchmark training/export scripts for Ultralytics YOLO
+baselines (YOLO26s) distributed under AGPL-3.0.
+
+Full license text: https://www.gnu.org/licenses/agpl-3.0.en.html
+
+ISOLATION POLICY (PRD R-01 / RNF-11):
+- Code in `src/asfalto/` MUST NEVER import anything from this directory or from `ultralytics`.
+- Derived weights are tagged `license: "AGPL-3.0"` in `model_card.json` and are blocked by the
+  serving license guard unless `ALLOW_AGPL=true` is explicitly configured.
