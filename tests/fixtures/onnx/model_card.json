@@ -1,0 +1,39 @@
+{
+  "name": "asfalto-detector",
+  "task": "detection",
+  "family": "canonical",
+  "version": "0.1.0-fixture",
+  "license": "Apache-2.0",
+  "weights_origin": "synthetic-ci-fixture",
+  "classes": [
+    "crack_longitudinal",
+    "crack_transverse",
+    "crack_alligator",
+    "pothole"
+  ],
+  "input_size": [
+    384,
+    640
+  ],
+  "input_name": "images",
+  "normalize_mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "normalize_std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "resize_mode": "stretch",
+  "opset": 17,
+  "precision": "fp32",
+  "score_threshold": 0.35,
+  "metrics": {
+    "val_map50": 0.0
+  },
+  "dataset_manifest_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "git_sha": "fixture",
+  "onnx_sha256": "388d1a418f0e5c3f441d009032073eb4078f53531869c978d3c22beeee4398a2"
+}
