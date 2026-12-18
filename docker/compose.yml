@@ -1,0 +1,151 @@
+services:
+  db:
+    image: postgis/postgis:17-3.5
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-asfalto}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-asfalto}
+      POSTGRES_DB: ${POSTGRES_DB:-asfalto}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-asfalto} -d ${POSTGRES_DB:-asfalto}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+
+  mlflow:
+    build:
+      context: ..
+      dockerfile: docker/mlflow.Dockerfile
+    environment:
+      MLFLOW_DB_PASSWORD: ${MLFLOW_DB_PASSWORD:-mlflow}
+    ports:
+      - "5000:5000"
+    volumes:
+      - mlflow-artifacts:/mlflow/artifacts
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:5000/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 15s
+
+  api:
+    build:
+      context: ..
+      dockerfile: docker/api.Dockerfile
+    env_file:
+      - path: ../.env
+        required: false
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-asfalto}:${POSTGRES_PASSWORD:-asfalto}@db:5432/${POSTGRES_DB:-asfalto}
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      MODEL_SOURCE: ${MODEL_SOURCE:-local}
+      MODELS_DIR: ${MODELS_DIR:-/app/tests/fixtures/onnx}
+      MODELS_CACHE_DIR: /models/cache
+      FRAMES_DIR: /data/frames
+      CONFIGS_DIR: /app/configs
+      API_KEY: ${API_KEY:-}
+      PRIVACY_MODE: ${PRIVACY_MODE:-roi_crop}
+      ALLOWED_MODEL_LICENSES: ${ALLOWED_MODEL_LICENSES:-Apache-2.0,MIT,BSD-3-Clause}
+      ALLOW_AGPL: ${ALLOW_AGPL:-false}
+      ORT_THREADS: ${ORT_THREADS:-4}
+      SKIP_UNUSABLE: ${SKIP_UNUSABLE:-true}
+      AUTO_ACCEPT_THRESHOLD: ${AUTO_ACCEPT_THRESHOLD:-0.85}
+    ports:
+      - "${API_PORT:-8000}:8000"
+    volumes:
+      - frames-data:/data/frames
+      - models-cache:/models/cache
+      - ../models:/app/models:ro
+    depends_on:
+      db:
+        condition: service_healthy
+      mlflow:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:8000/health || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 15s
+
+  api-gpu:
+    profiles: ["gpu"]
+    build:
+      context: ..
+      dockerfile: docker/api-gpu.Dockerfile
+    env_file:
+      - path: ../.env
+        required: false
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-asfalto}:${POSTGRES_PASSWORD:-asfalto}@db:5432/${POSTGRES_DB:-asfalto}
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      MODEL_SOURCE: ${MODEL_SOURCE:-local}
+      MODELS_DIR: ${MODELS_DIR:-/app/tests/fixtures/onnx}
+      MODELS_CACHE_DIR: /models/cache
+      FRAMES_DIR: /data/frames
+      CONFIGS_DIR: /app/configs
+      API_KEY: ${API_KEY:-}
+      PRIVACY_MODE: ${PRIVACY_MODE:-roi_crop}
+      ALLOWED_MODEL_LICENSES: ${ALLOWED_MODEL_LICENSES:-Apache-2.0,MIT,BSD-3-Clause}
+      ALLOW_AGPL: ${ALLOW_AGPL:-false}
+      ORT_THREADS: ${ORT_THREADS:-4}
+      SKIP_UNUSABLE: ${SKIP_UNUSABLE:-true}
+      AUTO_ACCEPT_THRESHOLD: ${AUTO_ACCEPT_THRESHOLD:-0.85}
+    ports:
+      - "${API_PORT:-8000}:8000"
+    volumes:
+      - frames-data:/data/frames
+      - models-cache:/models/cache
+      - ../models:/app/models:ro
+    depends_on:
+      db:
+        condition: service_healthy
+      mlflow:
+        condition: service_healthy
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:8000/health || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 15s
+
+  frontend:
+    profiles: ["web", "frontend"]
+    build:
+      context: ..
+      dockerfile: docker/frontend.Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000}
+    ports:
+      - "3000:3000"
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:3000 || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 15s
+
+volumes:
+  pgdata:
+  mlflow-artifacts:
+  frames-data:
+  models-cache:
