@@ -1,0 +1,51 @@
+name: Integration Tests (PostGIS)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      db:
+        image: postgis/postgis:17-3.5
+        env:
+          POSTGRES_USER: asfalto
+          POSTGRES_PASSWORD: asfalto
+          POSTGRES_DB: asfalto
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U asfalto -d asfalto"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      DATABASE_URL: postgresql+psycopg://asfalto:asfalto@localhost:5432/asfalto
+      MLFLOW_TRACKING_URI: file:./mlruns-ci
+      MODEL_SOURCE: local
+      MODELS_DIR: tests/fixtures/onnx
+      PRIVACY_MODE: roi_crop
+      API_KEY: ""
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+          python-version: "3.12"
+      - name: Install dependencies
+        run: uv sync --locked
+      - name: Apply Alembic migrations
+        run: uv run alembic -c configs/alembic.ini upgrade head
+      - name: Run integration tests
+        run: uv run pytest -m integration --no-cov

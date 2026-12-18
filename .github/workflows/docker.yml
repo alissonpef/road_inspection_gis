@@ -1,0 +1,26 @@
+name: Docker Build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-images:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Build API image
+        run: docker build -f docker/api.Dockerfile -t asfalto-api:${{ github.sha }} .
+      - name: Build MLflow image
+        run: docker build -f docker/mlflow.Dockerfile -t asfalto-mlflow:${{ github.sha }} .
+      - name: Build Frontend image
+        run: docker build -f docker/frontend.Dockerfile -t asfalto-frontend:${{ github.sha }} .
