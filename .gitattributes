@@ -1,0 +1,15 @@
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.pdf binary
+*.onnx binary
+*.mp4 binary
+*.zst binary
+*.tar binary
+
+uv.lock -diff

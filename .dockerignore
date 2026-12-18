@@ -1,0 +1,38 @@
+# Git and environments
+.git/
+.venv/
+.env
+.env.*
+!.env.example
+
+# Python caches and coverage
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# Data and runtime outputs
+data/
+models/
+artifacts/
+runs/
+mlruns/
+mlruns-*/
+logs/
+
+# Node (frontend/)
+frontend/node_modules/
+frontend/.next/
+frontend/dist/
+frontend/out/
+frontend/coverage/
+frontend/tsconfig.tsbuildinfo
