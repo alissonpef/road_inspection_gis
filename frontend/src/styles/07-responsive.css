@@ -1,0 +1,195 @@
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+.footer {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 8px 20px;
+  background: var(--surface-panel);
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+
+@media (max-width: 960px) {
+  .app-shell {
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+  }
+
+  .workspace-body {
+    overflow: visible;
+  }
+
+  .topbar {
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+    gap: 0 12px;
+    padding: 0;
+    min-height: auto;
+  }
+
+  .brand {
+    grid-row: 1;
+    grid-column: 1;
+    padding: 10px 0 10px 14px;
+  }
+
+  .topbar-right {
+    grid-row: 1;
+    grid-column: 2;
+    justify-self: end;
+    padding: 8px 14px 8px 0;
+  }
+
+  .tabs {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    height: 44px;
+    padding: 0 8px;
+    border-top: 1px solid var(--border-topbar);
+  }
+
+  .tab-btn {
+    flex: 1 1 0;
+    justify-content: center;
+    padding: 0 10px;
+  }
+
+  .brand-subtitle,
+  .brand-divider {
+    display: none;
+  }
+
+  .filter-bar {
+    padding: 10px 14px;
+    gap: 8px;
+  }
+
+  .filter-group {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .filter-field {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 3px;
+  }
+
+  .select-control {
+    width: 100%;
+  }
+
+  .inventory-controls .sort-select {
+    width: auto;
+    flex: 0 0 auto;
+  }
+
+  .switch-label {
+    align-self: end;
+    justify-content: center;
+  }
+
+  .filter-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .map-wrapper {
+    grid-template-columns: 1fr;
+    height: auto;
+    overflow: visible;
+  }
+
+  .map-stage {
+    height: 54vh;
+    min-height: 340px;
+  }
+
+  .inspector-rail {
+    height: auto;
+    border-left: none;
+    border-top: 1px solid var(--border-subtle);
+    overflow: visible;
+  }
+
+  .inventory-scroll {
+    max-height: none;
+    overflow: visible;
+  }
+
+  .review-workspace {
+    padding: 14px;
+  }
+
+  .review-viewport {
+    min-height: 180px;
+  }
+
+  .review-grid,
+  .predict-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .telemetry-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .compare-viewport.is-split {
+    grid-template-columns: 1fr;
+  }
+
+  .predict-workspace {
+    padding: 14px;
+  }
+}
+
+@media (max-width: 600px) {
+  .primary-decision-row,
+  .relabel-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .api-status {
+    padding: 4px 8px;
+  }
+
+  .map-float-legend {
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+  }
+
+  .footer {
+    padding: 10px 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-row {
+    animation: none;
+    background: var(--surface-subtle);
+  }
+
+  .progress-fill,
+  .isp-bar-seg {
+    transition: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
