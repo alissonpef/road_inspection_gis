@@ -25,7 +25,8 @@ coverage.xml
 
 # Data and runtime outputs
 /data/
-/models/
+/models/*
+!/models/detectors/
 /artifacts/
 /runs/
 /mlruns/

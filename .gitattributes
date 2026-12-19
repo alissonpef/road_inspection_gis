@@ -8,6 +8,7 @@
 *.ico binary
 *.pdf binary
 *.onnx binary
+models/detectors/**/*.onnx filter=lfs diff=lfs merge=lfs -text
 *.mp4 binary
 *.zst binary
 *.tar binary
