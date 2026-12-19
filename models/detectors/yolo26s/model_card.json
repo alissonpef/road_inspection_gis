@@ -1,0 +1,39 @@
+{
+  "name": "asfalto-detector",
+  "task": "detection",
+  "family": "yolo_e2e",
+  "version": "0.1.0-yolo26s-unknown",
+  "license": "AGPL-3.0",
+  "weights_origin": "yolo26s.pt -> rdd2022_full",
+  "classes": [
+    "crack_longitudinal",
+    "crack_transverse",
+    "crack_alligator",
+    "pothole"
+  ],
+  "input_size": [
+    640,
+    640
+  ],
+  "input_name": "images",
+  "normalize_mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "normalize_std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "resize_mode": "stretch",
+  "opset": 17,
+  "precision": "fp32",
+  "score_threshold": 0.35,
+  "metrics": {
+    "val_map50": 0.0
+  },
+  "dataset_manifest_sha256": "2eef40068ca0a5c2367dcd9472d04e8fbb917b3bb41e84ab25a809281a5b5829",
+  "git_sha": "unknown",
+  "onnx_sha256": "69a28762f1dcdef1c899e23528227b3ecd52009cd9a6c11b4a557d5ea75acbb3"
+}
