@@ -1,5 +1,9 @@
 <a id="readme-top"></a>
 
+<p align="right">
+  <strong>English</strong> &middot; <a href="README.pt-BR.md">Português (BR)</a>
+</p>
+
 <!-- PROJECT SHIELDS -->
 <div align="center">
 
@@ -18,92 +22,92 @@
   <h1>asfalto · ViaSight</h1>
 
   <p>
-    <strong>Plataforma georreferenciada de detecção de patologias em pavimentos rodoviários com inferência ONNX Runtime, deduplicação espacial em PostGIS, cálculo de ISP por corredor, revisão humana (HITL) e console Next.js + MapLibre GL JS.</strong>
+    <strong>Georeferenced road pavement distress detection platform featuring ONNX Runtime inference, PostGIS spatial deduplication, corridor-level ISP scoring, human-in-the-loop (HITL) review, and a Next.js + MapLibre GL JS console.</strong>
   </p>
 
   <p>
-    <a href="#sobre-o-projeto">Sobre</a>
+    <a href="#about-the-project">About</a>
     &middot;
-    <a href="#tecnologias-utilizadas">Tecnologias</a>
+    <a href="#built-with">Built With</a>
     &middot;
-    <a href="#como-comecar">Como Começar</a>
+    <a href="#getting-started">Getting Started</a>
     &middot;
-    <a href="#uso">Uso</a>
+    <a href="#usage">Usage</a>
     &middot;
-    <a href="#estrutura-do-projeto">Estrutura</a>
+    <a href="#project-structure">Structure</a>
   </p>
 
   <br />
 
-  <!-- SLIDESHOW DE DEMONSTRAÇÃO -->
-  <img src="docs/assets/demo-slideshow.gif" alt="Slideshow de demonstração do ViaSight: Mapa e ISP, Detalhe do Defeito, Revisão HITL e Inferência ao Vivo" width="100%" />
+  <!-- DEMO SLIDESHOW -->
+  <img src="docs/assets/demo-slideshow.gif" alt="ViaSight demo slideshow: Map and ISP, Defect Detail, HITL Review, and Live Inference" width="100%" />
 
-  <p><sub><em>Demonstração real executando inferência ONNX (<code>asfalto-detector</code>) sobre amostras rodoviárias BR-DNIT e RDD2022 na rota demo da Av. Paulista (São Paulo).</em></sub></p>
+  <p><sub><em>Live demo running ONNX inference (<code>asfalto-detector</code>) on BR-DNIT and RDD2022 road samples along the Av. Paulista demo route (São Paulo).</em></sub></p>
 </div>
 
 <details>
-  <summary><strong>Ver capturas de tela individuais em alta resolução</strong></summary>
+  <summary><strong>View individual high-resolution screenshots</strong></summary>
   <br />
 
-| 1. Mapa Interativo & ISP (50 m) | 2. Detalhe do Defeito & Histórico |
+| 1. Interactive Map & ISP (50 m) | 2. Defect Detail & History |
 | :---: | :---: |
-| ![Mapa Interativo & ISP](docs/assets/01-mapa-isp.png) | ![Detalhe do Defeito](docs/assets/02-detalhe-defeito.png) |
-| Corredor com trechos coloridos por ISP, marcadores e filtros por classe, status e severidade. | Foto com bounding boxes, severidade, coordenadas copiáveis e histórico de observações. |
+| ![Interactive Map & ISP](docs/assets/01-mapa-isp.png) | ![Defect Detail](docs/assets/02-detalhe-defeito.png) |
+| Corridor segments colored by ISP score, defect markers, and filters by class, status, and severity. | Photo overlay with bounding boxes, severity, copyable coordinates, and observation history. |
 
-| 3. Revisão Humana (HITL) | 4. Inferência ao Vivo (ONNX Runtime) |
+| 3. Human-in-the-Loop Review (HITL) | 4. Live Inference (ONNX Runtime) |
 | :---: | :---: |
-| ![Revisão HITL](docs/assets/03-revisao-hitl.png) | ![Testar Imagem](docs/assets/04-testar-imagem.png) |
-| Fila de incerteza com atalhos de teclado (`A`, `R`, `1`–`4`) para curadoria e exportação COCO. | Teste imediato em imagens reais com seleção de detector, limiar de confiança e overlay em canvas. |
+| ![HITL Review](docs/assets/03-revisao-hitl.png) | ![Test Image](docs/assets/04-testar-imagem.png) |
+| Uncertainty queue with keyboard shortcuts (`A`, `R`, `1`–`4`) for curation and COCO export. | Instant testing on real images with detector selection, confidence threshold, and canvas overlay. |
 
 </details>
 
 <!-- TABLE OF CONTENTS -->
 <details>
-  <summary><strong>Sumário</strong></summary>
+  <summary><strong>Table of Contents</strong></summary>
   <ol>
     <li>
-      <a href="#sobre-o-projeto">Sobre o Projeto</a>
+      <a href="#about-the-project">About the Project</a>
       <ul>
-        <li><a href="#principais-funcionalidades">Principais Funcionalidades</a></li>
-        <li><a href="#tecnologias-utilizadas">Tecnologias Utilizadas</a></li>
+        <li><a href="#key-features">Key Features</a></li>
+        <li><a href="#built-with">Built With</a></li>
       </ul>
     </li>
     <li>
-      <a href="#como-comecar">Como Começar</a>
+      <a href="#getting-started">Getting Started</a>
       <ul>
-        <li><a href="#pre-requisitos">Pré-requisitos</a></li>
-        <li><a href="#instalacao">Instalação</a></li>
-        <li><a href="#variaveis-de-ambiente">Variáveis de Ambiente</a></li>
+        <li><a href="#prerequisites">Prerequisites</a></li>
+        <li><a href="#installation">Installation</a></li>
+        <li><a href="#environment-variables">Environment Variables</a></li>
       </ul>
     </li>
-    <li><a href="#uso">Uso</a></li>
-    <li><a href="#estrutura-do-projeto">Estrutura do Projeto</a></li>
-    <li><a href="#contribuicao">Contribuição</a></li>
-    <li><a href="#licenca">Licença</a></li>
-    <li><a href="#contato">Contato</a></li>
+    <li><a href="#usage">Usage</a></li>
+    <li><a href="#project-structure">Project Structure</a></li>
+    <li><a href="#contributing">Contributing</a></li>
+    <li><a href="#license">License</a></li>
+    <li><a href="#contact">Contact</a></li>
   </ol>
 </details>
 
 ---
 
-## Sobre o Projeto
+## About the Project
 
-O **asfalto** (com interface web **ViaSight**) é uma plataforma ponta a ponta para inspeção georreferenciada de pavimentos asfálticos a partir de imagens com GPS, vídeos MP4+GPX ou coleta via Mapillary. Cada frame passa por verificação de qualidade (foco, brilho e saturação) e anonimização de privacidade (`roi_crop` ou `egoblur`) antes de ser processado pelo pipeline **ONNX Runtime** com validação automática de licenças (`ALLOWED_MODEL_LICENSES`, bloqueando modelos AGPL por padrão em tempo de execução).
+**asfalto** (with its **ViaSight** web interface) is an end-to-end platform for georeferenced asphalt pavement inspection from geotagged images, MP4+GPX videos, or Mapillary captures. Every frame goes through quality checks (blur, brightness, and saturation) and privacy anonymization (`roi_crop` or `egoblur`) before running through the **ONNX Runtime** pipeline with automatic license enforcement (`ALLOWED_MODEL_LICENSES`, blocking AGPL models by default at runtime).
 
-As detecções (`D00` trinca longitudinal, `D10` trinca transversal, `D20` trinca jacaré e `D40` buraco) são persistidas no **PostgreSQL/PostGIS** (SRID 4326) e consolidadas na finalização da inspeção por meio de clusterização espaço-temporal intra-inspeção, mesclagem entre inspeções próximas (KNN/GIST em 5 m) e fatiamento em trechos de 50 m para cálculo do **ISP (Índice de Saúde do Pavimento)**. Observações com confiança incerta vão automaticamente para a fila de revisão **Human-in-the-Loop (HITL)** e podem ser exportadas em formato **GeoJSON** ou **COCO ZIP** para novo treinamento.
+Detections (`D00` longitudinal crack, `D10` transverse crack, `D20` alligator crack, and `D40` pothole) are stored in **PostgreSQL/PostGIS** (SRID 4326) and consolidated upon inspection completion via intra-inspection spatio-temporal clustering, cross-inspection merging (KNN/GIST within 5 m), and 50 m segment slicing to compute the **ISP (Pavement Health Index / Índice de Saúde do Pavimento)**. Uncertain observations are automatically routed to the **Human-in-the-Loop (HITL)** review queue and can be exported as **GeoJSON** or **COCO ZIP** for retraining.
 
 > [!NOTE]
-> O **ISP (0–100)** calculado pelo `asfalto` é uma heurística proprietária configurada em `configs/isp.yaml` (`good >= 80`, `fair >= 50`, `poor < 50`) e **não** substitui o PCI ASTM D6433 nem levantamentos de campo IGG/DNIT.
+> The **ISP (0–100)** computed by `asfalto` is a proprietary heuristic configured in `configs/isp.yaml` (`good >= 80`, `fair >= 50`, `poor < 50`) and does **not** replace ASTM D6433 PCI or IGG/DNIT field surveys.
 
-### Principais Funcionalidades
+### Key Features
 
-- **Mapa Interativo & ISP (`Mapa & ISP`):** visualização vetorial com MapLibre GL JS + OpenFreeMap, trechos de 50 m coloridos por saúde do pavimento, filtros por classe/status/severidade e exportação GeoJSON.
-- **Inventário & Histórico de Defeitos:** painel lateral do corredor com resumo de ISP médio, busca/ordenação e gaveta de detalhes com foto em overlay, coordenadas e observações deduplicadas.
-- **Revisão Humana (`Revisão HITL`):** fila de incerteza com atalhos de teclado (`A` aceitar, `R` rejeitar, `1`–`4` reclassificar) que retroalimenta o ciclo de curadoria e exportação COCO.
-- **Inferência ao Vivo (`Testar Imagem`):** upload ou seleção de amostras rodoviárias (BR-DNIT e RDD2022) com troca de detector, controle de limiar de confiança e renderização instantânea das bounding boxes em canvas (`Overlay`, `Original` e `Lado a lado`).
-- **Isolamento de Licenças & MLOps:** integração opcional com **MLflow** para registro/carregamento de modelos, `model_card.json` com SPDX e SHA-256, e isolamento estrito de baselines AGPL (`third_party/ultralytics/`).
+- **Interactive Map & ISP (`Mapa & ISP`):** vector map powered by MapLibre GL JS + OpenFreeMap, 50 m segments colored by pavement health, class/status/severity filters, and GeoJSON export.
+- **Defect Inventory & History:** corridor sidebar summarizing average ISP, search/sorting, and a detail drawer displaying bounding-box overlays, coordinates, and deduplicated observations.
+- **Human-in-the-Loop Review (`Revisão HITL`):** uncertainty queue with keyboard shortcuts (`A` accept, `R` reject, `1`–`4` reclassify) feeding back into dataset curation and COCO export.
+- **Live Inference (`Testar Imagem`):** upload images or pick road samples (BR-DNIT and RDD2022) with detector switching, confidence threshold control, and instant canvas rendering (`Overlay`, `Original`, and `Lado a lado` / side by side).
+- **License Isolation & MLOps:** optional **MLflow** integration for model registration/loading, `model_card.json` with SPDX license and SHA-256 checksum, and strict isolation of AGPL baselines (`third_party/ultralytics/`).
 
-### Tecnologias Utilizadas
+### Built With
 
 - [![Python][python-shield]][python-url]
 - [![FastAPI][fastapi-shield]][fastapi-url]
@@ -117,177 +121,178 @@ As detecções (`D00` trinca longitudinal, `D10` trinca transversal, `D20` trinc
 - [![Ruff][ruff-shield]][ruff-url]
 - [![Prettier][prettier-shield]][prettier-url]
 
-<p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ---
 
-## Como Começar
+## Getting Started
 
-### Pré-requisitos
+### Prerequisites
 
-- **Python** `3.12` (`.python-version`) gerenciado com [uv](https://docs.astral.sh/uv/)
-- **Node.js** `22.x` (`frontend/package.json`) para o console Next.js
-- **Docker** + Docker Compose para os serviços locais de PostGIS (`17-3.5`) e MLflow
+- **Python** `3.12` (`.python-version`) managed with [uv](https://docs.astral.sh/uv/)
+- **Node.js** `22.x` (`frontend/package.json`) for the Next.js console
+- **Docker** + Docker Compose for the local PostGIS (`17-3.5`) and MLflow services
 
-### Instalação
+### Installation
 
 ```bash
 git clone https://github.com/alissonpef/road_inspection_gis.git
 cd road_inspection_gis
 
-# Copie o template de variáveis de ambiente
+# Copy the environment variable template
 cp .env.example .env
 
-# Instale o ambiente Python travado (runtime + ferramentas de desenvolvimento)
+# Install the locked Python environment (runtime + development tools)
 uv sync --locked
 
-# Extras opcionais para treino/exportação em GPU ou inferência CUDA
+# Optional extras for GPU training/export or CUDA inference
 uv sync --locked --extra train
 uv sync --locked --extra gpu
 
-# Instale as dependências do frontend
+# Install frontend dependencies
 npm --prefix frontend ci
 ```
 
-### Variáveis de Ambiente
+### Environment Variables
 
-Todas as configurações são validadas em `src/asfalto/config.py` e documentadas com valores padrão em [`.env.example`](.env.example):
+All settings are validated in `src/asfalto/config.py` and documented with defaults in [`.env.example`](.env.example):
 
-| Grupo | Variáveis | Obrigatória |
+| Group | Variables | Required |
 | :--- | :--- | :--- |
-| **Banco & MLflow** | `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`, `POSTGRES_PORT`, `DATABASE_URL`, `MLFLOW_DB_PASSWORD`, `MLFLOW_TRACKING_URI` | Sim (padrões locais inclusos) |
-| **Modelos & Licenças** | `MODEL_SOURCE` (`local` \| `mlflow`), `MODELS_DIR`, `MODELS_CACHE_DIR`, `MODELS_VARIANTS_DIR`, `EGOBLUR_MODELS_DIR`, `ALLOWED_MODEL_LICENSES`, `ALLOW_AGPL` | Não |
-| **API & Uploads** | `API_KEY`, `API_PORT`, `CORS_ORIGINS`, `DEFAULT_API_URL`, `MAX_IMAGE_UPLOAD_MB`, `MAX_VIDEO_UPLOAD_MB` | Não |
-| **Inferência, Privacidade & Geo** | `PRIVACY_MODE` (`none` \| `roi_crop` \| `egoblur`), `ROI_TOP_RATIO`, `ORT_THREADS`, `SKIP_UNUSABLE`, `AUTO_ACCEPT_THRESHOLD`, `JPEG_PERSIST_QUALITY`, `REVIEW_UNCERTAIN_MIN`, `REVIEW_UNCERTAIN_MAX`, `OSM_SNAP_RADIUS_M`, `MAP_ATTRIBUTION`, `FRAMES_DIR`, `CONFIGS_DIR` | Não |
-| **Frontend (`frontend/`)** | `NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_MAP_STYLE_URL` | Não |
+| **Database & MLflow** | `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`, `POSTGRES_PORT`, `DATABASE_URL`, `MLFLOW_DB_PASSWORD`, `MLFLOW_TRACKING_URI` | Yes (local defaults included) |
+| **Models & Licenses** | `MODEL_SOURCE` (`local` \| `mlflow`), `MODELS_DIR`, `MODELS_CACHE_DIR`, `MODELS_VARIANTS_DIR`, `EGOBLUR_MODELS_DIR`, `ALLOWED_MODEL_LICENSES`, `ALLOW_AGPL` | No |
+| **API & Uploads** | `API_KEY`, `API_PORT`, `CORS_ORIGINS`, `DEFAULT_API_URL`, `MAX_IMAGE_UPLOAD_MB`, `MAX_VIDEO_UPLOAD_MB` | No |
+| **Inference, Privacy & Geo** | `PRIVACY_MODE` (`none` \| `roi_crop` \| `egoblur`), `ROI_TOP_RATIO`, `ORT_THREADS`, `SKIP_UNUSABLE`, `AUTO_ACCEPT_THRESHOLD`, `JPEG_PERSIST_QUALITY`, `REVIEW_UNCERTAIN_MIN`, `REVIEW_UNCERTAIN_MAX`, `OSM_SNAP_RADIUS_M`, `MAP_ATTRIBUTION`, `FRAMES_DIR`, `CONFIGS_DIR` | No |
+| **Frontend (`frontend/`)** | `NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_MAP_STYLE_URL` | No |
 
-<p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ---
 
-## Uso
+## Usage
 
-### Subindo a stack com Docker Compose
+### Running the stack with Docker Compose
 
 ```bash
-# Subir PostGIS, MLflow e FastAPI
+# Start PostGIS, MLflow, and FastAPI
 docker compose --env-file .env -f docker/compose.yml up -d db mlflow api
 
-# Subir o console web Next.js (profile frontend)
+# Start the Next.js web console (frontend profile)
 docker compose --env-file .env -f docker/compose.yml --profile frontend up -d frontend
 ```
 
-Verifique a prontidão da API e popule uma rota de demonstração (ex.: Av. Paulista com amostras reais):
+Wait for the API to become ready and seed a demo route (e.g., Av. Paulista with real road samples):
 
 ```bash
 bash scripts/wait_ready.sh 60 http://localhost:8000/ready
 uv run python -m asfalto.ingest.seed --api http://localhost:8000 --n 13 --spacing-m 40 --route configs/demo/route_demo.geojson --images-dir frontend/public/samples --name "Demo Paulista"
 ```
 
-### Desenvolvimento local e verificação
+### Local development and verification
 
-Todas as tarefas são executadas via `poethepoet`:
+All tasks are run via `poethepoet`:
 
 ```bash
-# API FastAPI com reload automático
+# FastAPI server with auto-reload
 uv run poe dev
 
-# Aplicar migrações Alembic
+# Apply Alembic migrations
 uv run poe migrate
 
-# Frontend Next.js em modo desenvolvimento (http://localhost:3000)
+# Next.js frontend in development mode (http://localhost:3000)
 npm --prefix frontend run dev
 
-# Verificação completa (lint, mypy --strict, pytest com cobertura >= 80%, audit e checks do frontend)
+# Full check suite (lint, mypy --strict, pytest with coverage >= 80%, audit, and frontend checks)
 uv run poe check
 ```
 
-Comandos individuais úteis:
+Useful individual commands:
 
-- `uv run poe format` — Formata código Python e aplica correções seguras do Ruff
-- `uv run poe lint` — Executa `ruff check` e `ruff format --check`
-- `uv run poe typecheck` — Executa `mypy --strict` em `src/`
-- `uv run poe test` — Executa testes unitários offline com cobertura de branch >= 80%
-- `uv run poe audit` — Executa `vulture`, `deptry` e `pip-audit`
-- `uv run poe bench -- --help` — Executa benchmarks de latência/throughput do ONNX Runtime
-- `uv run python -m asfalto.ingest.mapillary --help` — Ingere imagens do Mapillary por bbox WGS84
-- `uv run python -m asfalto.geo.osm_import --help` — Importa segmentos viários do OSM/GeoJSON
+- `uv run poe format` — Format Python code and apply safe Ruff fixes
+- `uv run poe lint` — Run `ruff check` and `ruff format --check`
+- `uv run poe typecheck` — Run `mypy --strict` on `src/`
+- `uv run poe test` — Run offline unit tests with branch coverage >= 80%
+- `uv run poe audit` — Run `vulture`, `deptry`, and `pip-audit`
+- `uv run poe bench -- --help` — Run ONNX Runtime latency/throughput benchmarks
+- `uv run python -m asfalto.ingest.mapillary --help` — Ingest Mapillary images by WGS84 bbox
+- `uv run python -m asfalto.geo.osm_import --help` — Import road segments from OSM/GeoJSON
 
-Testes de integração que exigem PostGIS rodam com `pytest -m integration` (automatizados em `.github/workflows/integration.yml`).
+Integration tests requiring PostGIS run with `pytest -m integration` (automated in `.github/workflows/integration.yml`).
 
-<p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ---
 
-## Estrutura do Projeto
+## Project Structure
 
 ```text
-├── configs/                # Alembic, classes, severidade, qualidade, ISP, splits e configs de treino (YAML)
-├── docker/                 # Dockerfiles multi-stage e compose stack (PostGIS, MLflow, API, Frontend)
+├── configs/                # Alembic, classes, severity, quality, ISP, splits, and training configs (YAML)
+├── docker/                 # Multi-stage Dockerfiles and compose stack (PostGIS, MLflow, API, Frontend)
 ├── docs/
 │   ├── adr/                # Architecture Decision Records (0001..0008)
-│   ├── assets/             # Capturas de tela e slideshow GIF usados no README
-│   ├── benchmarks/         # Comparativos de modelos detectores
-│   ├── guides/             # Guias de datasets e modelos
-│   └── architecture.md     # Mapa de módulos e fluxo ponta a ponta
-├── frontend/               # Console web ViaSight em Next.js 15 + MapLibre GL JS (ADR 0006)
-├── models/detectors/       # Pesos ONNX rastreados via Git LFS (ADR 0008)
-├── scripts/                # Utilitários shell e scripts de preparo/treino DGX
-├── src/asfalto/            # Pacote principal (api, geo, inference, db, ingest, data, eval, export, mlops, privacy, quality, training, bench)
-├── tests/                  # Testes unitários, de integração e fixtures sintéticas compactas
-├── third_party/            # Baseline AGPL isolado (ultralytics)
-├── MODEL_CARD.md           # Card do modelo asfalto-detector
-├── SECURITY.md             # Política de segurança e divulgação responsável
-├── THIRD_PARTY_LICENSES.md # Registro de licenças de terceiros
-├── .env.example            # Template de variáveis de ambiente
-├── LICENSE                 # Licença Apache 2.0
-└── README.md               # Documentação principal do projeto
+│   ├── assets/             # Screenshots and demo slideshow GIF used in the README
+│   ├── benchmarks/         # Detector model comparisons
+│   ├── guides/             # Dataset and model guides
+│   └── architecture.md     # Module map and end-to-end data flow
+├── frontend/               # ViaSight web console built with Next.js 15 + MapLibre GL JS (ADR 0006)
+├── models/detectors/       # ONNX weights tracked via Git LFS (ADR 0008)
+├── scripts/                # Shell utilities and DGX prep/training scripts
+├── src/asfalto/            # Core package (api, geo, inference, db, ingest, data, eval, export, mlops, privacy, quality, training, bench)
+├── tests/                  # Unit tests, integration tests, and compact synthetic fixtures
+├── third_party/            # Isolated AGPL baseline (ultralytics)
+├── MODEL_CARD.md           # Model card for asfalto-detector
+├── SECURITY.md             # Security policy and responsible disclosure
+├── THIRD_PARTY_LICENSES.md # Third-party license registry
+├── .env.example            # Environment variable template
+├── LICENSE                 # Apache 2.0 license
+├── README.md               # Main project documentation (English)
+└── README.pt-BR.md         # Portuguese (Brazil) documentation
 ```
 
-### Documentação Adicional
+### Additional Documentation
 
-- [Arquitetura](docs/architecture.md)
+- [Architecture](docs/architecture.md)
 - [ADRs](docs/adr/0001-rdd2022-official-train-split.md)
-- [Guia de Datasets e Modelos](docs/guides/datasets_and_models.md)
-- [Benchmarks de Comparação](docs/benchmarks/det_comparison.md)
+- [Datasets and Models Guide](docs/guides/datasets_and_models.md)
+- [Comparison Benchmarks](docs/benchmarks/det_comparison.md)
 - [Model Card](MODEL_CARD.md)
-- [Licenças de Terceiros](THIRD_PARTY_LICENSES.md)
+- [Third-Party Licenses](THIRD_PARTY_LICENSES.md)
 - [Changelog](CHANGELOG.md)
 
-<p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ---
 
-## Contribuição
+## Contributing
 
-Contribuições são bem-vindas. Siga o fluxo abaixo:
+Contributions are welcome. Follow the workflow below:
 
-1. Faça um fork do projeto
-2. Crie sua branch de feature (`git checkout -b feature/sua-feature`)
-3. Rode `uv run poe check` para garantir que lint, tipagem, testes, auditoria e frontend passem 100%
-4. Faça o commit das suas alterações (`git commit -m 'feat: add xyz support'`)
-5. Envie para sua branch (`git push origin feature/sua-feature`)
-6. Abra um **Pull Request**
+1. Fork the project
+2. Create your feature branch (`git checkout -b feature/your-feature`)
+3. Run `uv run poe check` to verify lint, typing, tests, audits, and frontend checks pass
+4. Commit your changes (`git commit -m 'feat: add xyz support'`)
+5. Push to your branch (`git push origin feature/your-feature`)
+6. Open a **Pull Request**
 
-### Contribuidores
+### Contributors
 
 <a href="https://github.com/alissonpef/road_inspection_gis/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=alissonpef/road_inspection_gis" alt="Contribuidores do Projeto" />
+  <img src="https://contrib.rocks/image?repo=alissonpef/road_inspection_gis" alt="Project Contributors" />
 </a>
 
-<p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ---
 
-## Licença
+## License
 
-Distribuído sob a licença **Apache 2.0**. Consulte [`LICENSE`](LICENSE) para mais informações.
+Distributed under the **Apache 2.0** license. See [`LICENSE`](LICENSE) for more information.
 
-<p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ---
 
-## Contato
+## Contact
 
 **Álisson Pereira Ferreira**
 
@@ -295,13 +300,13 @@ Distribuído sob a licença **Apache 2.0**. Consulte [`LICENSE`](LICENSE) para m
 - LinkedIn: [linkedin.com/in/alisson-pereira-ferreira](https://www.linkedin.com/in/alisson-pereira-ferreira/)
 - GitHub: [@alissonpef](https://github.com/alissonpef)
 
-Repositório: [https://github.com/alissonpef/road_inspection_gis](https://github.com/alissonpef/road_inspection_gis)
+Repository: [https://github.com/alissonpef/road_inspection_gis](https://github.com/alissonpef/road_inspection_gis)
 
-<p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ---
 
-Feito com ❤️ por **Alisson Pereira**.
+Made with ❤️ by **Alisson Pereira**.
 
 <!-- MARKDOWN SHIELDS & URL REFERENCES -->
 
