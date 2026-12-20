@@ -1,5 +1,9 @@
 """Pydantic v2 contracts for Road Inspection GIS."""
 
+from .geojson import Feature, FeatureCollection, GeoJSONMetadata, LineStringGeometry, PointGeometry
+from .inference import Detection, FrameResult, PredictResponse
+from .inspection import FrameUploadMeta, Inspection, InspectionCreate, JobStatus
+from .model_card import ModelCard
 from .primitives import (
     BBox,
     DefectClass,
@@ -12,10 +16,6 @@ from .primitives import (
     Strict,
     SuperClass,
 )
-from .geojson import Feature, FeatureCollection, GeoJSONMetadata, LineStringGeometry, PointGeometry
-from .inference import Detection, FrameResult, PredictResponse
-from .inspection import FrameUploadMeta, Inspection, InspectionCreate, JobStatus
-from .model_card import ModelCard
 from .review import ReviewDecision, ReviewItem
 
 __all__ = [

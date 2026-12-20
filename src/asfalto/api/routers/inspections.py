@@ -46,9 +46,9 @@ from asfalto.ingest.frame_service import (
     persist_frame_and_observations,
 )
 from asfalto.ingest.video import VideoIngestRequest, process_video_job
-from asfalto.schemas.primitives import BBox, DefectClass, GeoPoint, GeoSource, Severity, SuperClass
 from asfalto.schemas.inference import Detection, FrameResult
 from asfalto.schemas.inspection import Inspection, InspectionCreate, JobStatus
+from asfalto.schemas.primitives import BBox, DefectClass, GeoPoint, GeoSource, Severity, SuperClass
 
 router = APIRouter(prefix="/v1", tags=["inspections"])
 InspectionSource = Literal["smartphone", "dashcam", "mapillary", "dataset"]

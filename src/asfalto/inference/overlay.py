@@ -6,8 +6,8 @@ import cv2
 import numpy as np
 from numpy.typing import NDArray
 
-from asfalto.schemas.primitives import DefectClass
 from asfalto.schemas.inference import Detection
+from asfalto.schemas.primitives import DefectClass
 
 CLASS_COLORS_BGR: dict[DefectClass, tuple[int, int, int]] = {
     DefectClass.POTHOLE: (32, 32, 235),
