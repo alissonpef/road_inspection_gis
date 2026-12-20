@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "Georeferenced road damage inspection with RF-DETR, ONNX Runtime, PostGIS, and HITL review."
 readme = "README.md"
 license = { file = "LICENSE" }
-authors = [{ name = "Alisson", email = "alisson@example.com" }]
+authors = [{ name = "alissonpef" }]
 requires-python = ">=3.12,<3.13"
 urls = { Homepage = "https://github.com/alissonpef/road_inspection_gis", Repository = "https://github.com/alissonpef/road_inspection_gis", Issues = "https://github.com/alissonpef/road_inspection_gis/issues" }
 dependencies = [
@@ -41,14 +41,9 @@ dependencies = [
 
 [project.optional-dependencies]
 train = [
-    "albumentations>=1.4.0",
-    "matplotlib>=3.9.0",
     "onnxconverter-common>=1.14.0",
-    "pycocotools>=2.0.7",
     "rfdetr[onnx]>=1.0.0",
-    "scikit-learn>=1.5.0",
     "torch>=2.3.0",
-    "torchvision>=0.18.0",
 ]
 gpu = [
     "onnxruntime-gpu>=1.18.0",
@@ -57,6 +52,7 @@ gpu = [
 [dependency-groups]
 dev = [
     "deptry>=0.25.1",
+    "import-linter>=2.18",
     "mypy>=1.11.0",
     "pip-audit>=2.10.1",
     "pip-licenses>=4.4.0",
@@ -174,16 +170,12 @@ DEP002 = [
     "psycopg",
     "python-multipart",
     "uvicorn",
-    "albumentations",
-    "matplotlib",
-    "pycocotools",
-    "scikit-learn",
-    "torchvision",
     "onnxruntime-gpu",
     "onnxconverter-common",
     "rfdetr",
     "torch",
     "deptry",
+    "import-linter",
     "mypy",
     "pip-audit",
     "pip-licenses",
@@ -195,6 +187,79 @@ DEP002 = [
     "vulture",
 ]
 
+[tool.importlinter]
+root_packages = ["asfalto"]
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "Runtime modules never import offline training, eval, export, bench, or AGPL packages"
+type = "forbidden"
+source_modules = [
+    "asfalto.api",
+    "asfalto.inference",
+    "asfalto.ingest",
+    "asfalto.db",
+    "asfalto.geo",
+    "asfalto.quality",
+    "asfalto.privacy",
+    "asfalto.schemas",
+]
+forbidden_modules = [
+    "asfalto.training",
+    "asfalto.eval",
+    "asfalto.export",
+    "asfalto.bench",
+    "rfdetr",
+    "ultralytics",
+    "torch",
+]
+ignored_imports = [
+    # Lazy optional import executed only when PRIVACY_MODE=egoblur with --extra train
+    "asfalto.privacy.anonymizer -> torch",
+]
+
+[[tool.importlinter.contracts]]
+name = "Domain and geo packages remain free of HTTP and database frameworks"
+type = "forbidden"
+source_modules = [
+    "asfalto.schemas",
+    "asfalto.quality",
+    "asfalto.privacy",
+    "asfalto.geo",
+]
+forbidden_modules = [
+    "asfalto.api",
+    "asfalto.ingest",
+    "asfalto.db",
+    "fastapi",
+    "sqlalchemy",
+    "geoalchemy2",
+]
+ignored_imports = [
+    # CLI entrypoint (`python -m asfalto.geo.osm_import`) persists OSM/manual GeoJSON into PostGIS
+    "asfalto.geo.osm_import -> asfalto.db.models",
+    "asfalto.geo.osm_import -> asfalto.db.session",
+    "asfalto.geo.osm_import -> geoalchemy2",
+    "asfalto.geo.osm_import -> sqlalchemy",
+]
+
+[[tool.importlinter.contracts]]
+name = "Layered architecture"
+type = "layers"
+layers = [
+    "asfalto.api",
+    "asfalto.ingest",
+    "asfalto.db",
+    "asfalto.inference",
+    "asfalto.geo",
+    "asfalto.quality | asfalto.privacy",
+    "asfalto.schemas",
+]
+ignored_imports = [
+    "asfalto.geo.osm_import -> asfalto.db.models",
+    "asfalto.geo.osm_import -> asfalto.db.session",
+]
+
 [tool.poe.tasks]
 format = [
     { cmd = "ruff format ." },
@@ -203,6 +268,7 @@ format = [
 lint = [
     { cmd = "ruff check ." },
     { cmd = "ruff format --check ." },
+    { cmd = "lint-imports" },
 ]
 typecheck = { cmd = "mypy" }
 test = { cmd = 'pytest -m "not integration and not slow and not gpu and not data" --cov' }
