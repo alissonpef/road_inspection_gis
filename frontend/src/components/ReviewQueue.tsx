@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useState } from "react";
 import { CheckIcon, CloseIcon, ImageOffIcon, MapIcon, RefreshIcon } from "@/components/Icons";
 import { API_BASE } from "@/lib/api";
 import { formatCoords, formatDateTimeBR, formatScore, getDefectMeta } from "@/lib/domain";
+import { PT_BR_REVIEW_STRINGS } from "@/lib/locales/pt-BR";
 import type { DefectClass, ReviewDecisionPayload, ReviewItem } from "@/lib/types";
 
 const RELABEL_KEYS: Record<string, DefectClass> = {
@@ -24,12 +25,13 @@ interface ReviewQueueProps {
 
 export function ReviewQueue({
   items,
-  reviewer = "revisor",
+  reviewer = PT_BR_REVIEW_STRINGS.defaultReviewer,
   loading = false,
   onRefresh,
   onBackToMap,
   onDecision,
 }: ReviewQueueProps) {
+  const t = PT_BR_REVIEW_STRINGS;
   const [index, setIndex] = useState(0);
   const [busy, setBusy] = useState(false);
   const [imgFailed, setImgFailed] = useState(false);
@@ -67,24 +69,22 @@ export function ReviewQueue({
           rejected: prev.rejected + (action === "reject" ? 1 : 0),
         }));
         if (action === "accept") {
-          setLastFeedback(`Observação aceita como ${getDefectMeta(current.cls).label}.`);
+          setLastFeedback(`${t.feedbackAcceptedPrefix} ${getDefectMeta(current.cls).label}.`);
         } else if (action === "reject") {
-          setLastFeedback("Observação rejeitada como falso positivo.");
+          setLastFeedback(t.feedbackRejected);
         } else if (newCls) {
-          setLastFeedback(`Reclassificada para ${getDefectMeta(newCls).label}.`);
+          setLastFeedback(`${t.feedbackRelabeledPrefix} ${getDefectMeta(newCls).label}.`);
         }
         setIndex((prev) => prev + 1);
       } catch (err) {
         setSubmitError(
-          err instanceof Error
-            ? `Não foi possível registrar a decisão: ${err.message}`
-            : "Não foi possível registrar a decisão. Tente novamente."
+          err instanceof Error ? `${t.submitErrorPrefix} ${err.message}` : t.submitErrorFallback
         );
       } finally {
         setBusy(false);
       }
     },
-    [current, busy, onDecision, reviewer]
+    [current, busy, onDecision, reviewer, t]
   );
 
   useEffect(() => {
@@ -120,7 +120,7 @@ export function ReviewQueue({
   if (loading && items.length === 0) {
     return (
       <div className="review-workspace">
-        <div className="review-panel" aria-busy="true" aria-label="Carregando fila HITL">
+        <div className="review-panel" aria-busy="true" aria-label={t.loadingLabel}>
           <div className="skeleton-row" style={{ height: 68 }} />
           <div className="review-grid">
             <div className="skeleton-row" style={{ height: 420 }} />
@@ -139,23 +139,23 @@ export function ReviewQueue({
           <div className="review-empty-icon">
             <CheckIcon size={22} />
           </div>
-          <h2>Fila de revisão HITL concluída</h2>
+          <h2>{t.emptyTitle}</h2>
           <p>
             {reviewedCount > 0
-              ? `Você revisou ${reviewedCount} ${reviewedCount === 1 ? "observação" : "observações"} nesta sessão (${tallies.accepted} aceitas, ${tallies.relabeled} reclassificadas, ${tallies.rejected} rejeitadas).`
-              : "Nenhuma observação pendente no momento. Novas detecções de baixa confiança aparecerão aqui automaticamente."}
+              ? `${t.emptySessionPrefix} ${reviewedCount} ${reviewedCount === 1 ? t.obsSingular : t.obsPlural} ${t.emptySessionMid} (${tallies.accepted} ${t.acceptedWord}, ${tallies.relabeled} ${t.relabeledWord}, ${tallies.rejected} ${t.rejectedWord}).`
+              : t.emptyIdleDesc}
           </p>
           <div className="review-empty-actions">
             {onBackToMap && (
               <button type="button" className="btn btn-primary" onClick={onBackToMap}>
                 <MapIcon size={15} />
-                Voltar ao mapa
+                {t.backToMapBtn}
               </button>
             )}
             {onRefresh && (
               <button type="button" className="btn" onClick={onRefresh}>
                 <RefreshIcon size={14} />
-                Verificar fila
+                {t.checkQueueBtn}
               </button>
             )}
           </div>
@@ -170,29 +170,29 @@ export function ReviewQueue({
 
   return (
     <div className="review-workspace">
-      <section className="review-panel" aria-label="Fila de revisão HITL">
+      <section className="review-panel" aria-label={t.ariaLabel}>
         <div className="review-topbar">
           <div className="review-progress-block">
             <h2 className="review-heading">
-              Item {index + 1} de {items.length} — {meta.label} ({current.cls})
+              {t.itemWord} {index + 1} {t.ofWord} {items.length} — {meta.label} ({current.cls})
             </h2>
             <div className="progress-track" aria-hidden="true">
               <div className="progress-fill" style={{ width: `${progressPct}%` }} />
             </div>
           </div>
 
-          <div className="session-tallies" aria-label="Resumo desta sessão">
+          <div className="session-tallies" aria-label={t.talliesLabel}>
             <span className="tally-item">
               <span className="dot" style={{ background: "var(--tone-success)" }} />
-              Aceitos: <strong>{tallies.accepted}</strong>
+              {t.acceptedLabel} <strong>{tallies.accepted}</strong>
             </span>
             <span className="tally-item">
               <span className="dot" style={{ background: "var(--tone-info)" }} />
-              Reclass.: <strong>{tallies.relabeled}</strong>
+              {t.relabeledLabel} <strong>{tallies.relabeled}</strong>
             </span>
             <span className="tally-item">
               <span className="dot" style={{ background: "var(--tone-danger)" }} />
-              Rejeitados: <strong>{tallies.rejected}</strong>
+              {t.rejectedLabel} <strong>{tallies.rejected}</strong>
             </span>
           </div>
         </div>
@@ -203,33 +203,33 @@ export function ReviewQueue({
               {!imgFailed ? (
                 <img
                   src={`${API_BASE}${current.image_url}`}
-                  alt={`Observação ${current.observation_id} — ${meta.label}`}
+                  alt={`${t.obsAltPrefix} ${current.observation_id} — ${meta.label}`}
                   className="review-image"
                   onError={() => setImgFailed(true)}
                 />
               ) : (
                 <div className="photo-fallback">
                   <ImageOffIcon size={28} />
-                  <span>Não foi possível carregar a imagem de overlay deste frame.</span>
+                  <span>{t.imageLoadError}</span>
                 </div>
               )}
             </div>
 
             <div className="review-telemetry">
               <span className="telemetry-pair">
-                <span className="telemetry-key">Observação</span>
+                <span className="telemetry-key">{t.obsTelemetryKey}</span>
                 <span className="mono">{current.observation_id.slice(0, 8)}</span>
               </span>
               <span className="telemetry-pair">
-                <span className="telemetry-key">Captura</span>
+                <span className="telemetry-key">{t.capturedTelemetryKey}</span>
                 <span className="tabular">{formatDateTimeBR(current.captured_at)}</span>
               </span>
               <span className="telemetry-pair">
-                <span className="telemetry-key">Coordenadas</span>
+                <span className="telemetry-key">{t.coordsTelemetryKey}</span>
                 <span className="mono">
                   {current.lat !== null && current.lon !== null
                     ? formatCoords(current.lat, current.lon)
-                    : "Sem GPS"}
+                    : t.noGpsLabel}
                 </span>
               </span>
             </div>
@@ -256,7 +256,7 @@ export function ReviewQueue({
 
               <div className="confidence-box">
                 <div className="confidence-header">
-                  <span>Confiança do modelo</span>
+                  <span>{t.confidenceLabel}</span>
                   <strong className="mono">{formatScore(current.score)}</strong>
                 </div>
                 <div className="score-bar-track" aria-hidden="true">
@@ -268,16 +268,12 @@ export function ReviewQueue({
                     }}
                   />
                 </div>
-                {isUncertainBand && (
-                  <p className="confidence-note">
-                    Faixa prioritária de incerteza (0,25–0,60): validação humana recomendada.
-                  </p>
-                )}
+                {isUncertainBand && <p className="confidence-note">{t.uncertainBandNote}</p>}
               </div>
             </div>
 
             <div>
-              <h3 className="console-section-title">Decisão rápida</h3>
+              <h3 className="console-section-title">{t.quickDecisionTitle}</h3>
               <div className="primary-decision-row">
                 <button
                   type="button"
@@ -287,7 +283,7 @@ export function ReviewQueue({
                 >
                   <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
                     <CheckIcon size={16} />
-                    Aceitar
+                    {t.acceptBtn}
                   </span>
                   <kbd>A</kbd>
                 </button>
@@ -299,7 +295,7 @@ export function ReviewQueue({
                 >
                   <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
                     <CloseIcon size={15} />
-                    Rejeitar
+                    {t.rejectBtn}
                   </span>
                   <kbd>R</kbd>
                 </button>
@@ -307,7 +303,7 @@ export function ReviewQueue({
             </div>
 
             <div>
-              <h3 className="console-section-title">Reclassificar detecção</h3>
+              <h3 className="console-section-title">{t.relabelTitle}</h3>
               <div className="relabel-grid">
                 {Object.entries(RELABEL_KEYS).map(([k, clsName]) => {
                   const clsMeta = getDefectMeta(clsName);
@@ -336,7 +332,7 @@ export function ReviewQueue({
                       <span className="relabel-label">{clsMeta.label}</span>
                       <span className="relabel-canonical">
                         {clsName}
-                        {isPredicted ? " · atual" : ""}
+                        {isPredicted ? ` ${t.currentSuffix}` : ""}
                       </span>
                     </button>
                   );
@@ -355,15 +351,15 @@ export function ReviewQueue({
             </div>
 
             <p className="shortcut-hint">
-              <span>Atalhos:</span>
+              <span>{t.shortcutsPrefix}</span>
               <span>
-                <kbd>A</kbd> Aceitar
+                <kbd>A</kbd> {t.acceptBtn}
               </span>
               <span>
-                <kbd>R</kbd> Rejeitar
+                <kbd>R</kbd> {t.rejectBtn}
               </span>
               <span>
-                <kbd>1</kbd>–<kbd>4</kbd> Reclassificar
+                <kbd>1</kbd>–<kbd>4</kbd> {t.shortcutsRelabel}
               </span>
             </p>
           </div>

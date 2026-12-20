@@ -13,6 +13,7 @@ import {
   formatScore,
   getDefectMeta,
 } from "@/lib/domain";
+import { PT_BR_DRAWER_STRINGS } from "@/lib/locales/pt-BR";
 import type { DefectProperties, GeoFeature, PointGeom } from "@/lib/types";
 
 interface DefectDrawerProps {
@@ -43,6 +44,7 @@ export function DefectDrawer({ defect, onClose, loadingDetail = false }: DefectD
 
   if (!defect) return null;
 
+  const t = PT_BR_DRAWER_STRINGS;
   const p = defect.properties;
   const meta = getDefectMeta(p.cls);
   const sev = SEVERITY_META[p.max_severity] ?? { label: p.max_severity, tone: "neutral" };
@@ -50,7 +52,7 @@ export function DefectDrawer({ defect, onClose, loadingDetail = false }: DefectD
   const resolvedGeoSource = p.geo_source || p.observations?.[0]?.geo_source || null;
   const geoLabel = resolvedGeoSource
     ? (GEO_SOURCE_LABELS[resolvedGeoSource] ?? resolvedGeoSource)
-    : "Não informado";
+    : t.unknownGeoSource;
   const resolvedImageUrl = p.thumbnail_url || p.observations?.[0]?.image_url || null;
   const coordsText = formatCoords(defect.geometry.coordinates[1], defect.geometry.coordinates[0]);
 
@@ -65,18 +67,18 @@ export function DefectDrawer({ defect, onClose, loadingDetail = false }: DefectD
   };
 
   return (
-    <div className="drawer" aria-label="Detalhe do defeito">
+    <div className="drawer" aria-label={t.ariaLabel}>
       <div className="drawer-topbar">
         <button type="button" className="btn btn-ghost" onClick={onClose}>
           <ArrowLeftIcon />
-          Voltar à lista
+          {t.backToList}
         </button>
         <button
           type="button"
           className="btn btn-ghost btn-icon"
           onClick={onClose}
-          aria-label="Fechar painel"
-          title="Fechar (Esc)"
+          aria-label={t.closeAria}
+          title={t.closeTitle}
         >
           <CloseIcon />
         </button>
@@ -102,8 +104,10 @@ export function DefectDrawer({ defect, onClose, loadingDetail = false }: DefectD
           </p>
           <div className="drawer-badges">
             <span className={`badge badge-${st.tone}`}>{st.label}</span>
-            <span className={`badge badge-${sev.tone}`}>Severidade {sev.label.toLowerCase()}</span>
-            {p.is_synthetic && <span className="badge badge-neutral">Rota sintética</span>}
+            <span className={`badge badge-${sev.tone}`}>
+              {t.severityPrefix} {sev.label.toLowerCase()}
+            </span>
+            {p.is_synthetic && <span className="badge badge-neutral">{t.syntheticBadge}</span>}
           </div>
         </div>
 
@@ -111,21 +115,21 @@ export function DefectDrawer({ defect, onClose, loadingDetail = false }: DefectD
           {resolvedImageUrl && !imgFailed ? (
             <img
               src={`${API_BASE}${resolvedImageUrl}`}
-              alt={`Overlay do defeito ${meta.label} (${defect.id})`}
+              alt={`${t.overlayAltPrefix} ${meta.label} (${defect.id})`}
               className="drawer-img"
               onError={() => setImgFailed(true)}
             />
           ) : (
             <div className="photo-fallback">
               <ImageOffIcon />
-              <span>Imagem de overlay indisponível para este registro</span>
+              <span>{t.overlayUnavailable}</span>
             </div>
           )}
         </div>
 
         <dl className="drawer-meta">
           <div className="meta-cell">
-            <dt>Confiança máx.</dt>
+            <dt>{t.maxConfidenceLabel}</dt>
             <dd>
               <div className="score-bar-wrap">
                 <div className="score-bar-track" aria-hidden="true">
@@ -140,24 +144,24 @@ export function DefectDrawer({ defect, onClose, loadingDetail = false }: DefectD
           </div>
 
           <div className="meta-cell">
-            <dt>Observações</dt>
+            <dt>{t.observationsLabel}</dt>
             <dd className="mono">
-              {p.n_observations} {p.n_observations === 1 ? "registro" : "registros"}
+              {p.n_observations} {p.n_observations === 1 ? t.recordSingular : t.recordPlural}
             </dd>
           </div>
 
           <div className="meta-cell">
-            <dt>Fonte Geo</dt>
+            <dt>{t.geoSourceLabel}</dt>
             <dd>{geoLabel}</dd>
           </div>
 
           <div className="meta-cell">
-            <dt>Última leitura</dt>
+            <dt>{t.lastSeenLabel}</dt>
             <dd className="tabular">{formatDateTimeBR(p.last_seen_at || p.first_seen_at)}</dd>
           </div>
 
           <div className="meta-cell meta-cell-wide">
-            <dt>Coordenadas (WGS84)</dt>
+            <dt>{t.coordsLabel}</dt>
             <dd className="coords-row">
               <span className="mono">{coordsText}</span>
               <button
@@ -167,14 +171,16 @@ export function DefectDrawer({ defect, onClose, loadingDetail = false }: DefectD
                 onClick={() => void handleCopyCoords()}
               >
                 {copied ? <CheckIcon size={13} /> : <CopyIcon size={13} />}
-                {copied ? "Copiado" : "Copiar"}
+                {copied ? t.copiedBtn : t.copyBtn}
               </button>
             </dd>
           </div>
         </dl>
 
         <div className="drawer-history">
-          <h3>Histórico de observações ({p.observations?.length ?? p.n_observations})</h3>
+          <h3>
+            {t.historyHeading} ({p.observations?.length ?? p.n_observations})
+          </h3>
           {loadingDetail && !p.observations ? (
             <div className="skeleton-list" aria-busy="true">
               <div className="skeleton-row" style={{ height: 48 }} />
@@ -206,7 +212,7 @@ export function DefectDrawer({ defect, onClose, loadingDetail = false }: DefectD
             </ul>
           ) : (
             <p className="isp-note" style={{ marginTop: 0 }}>
-              Sem histórico detalhado carregado para este defeito.
+              {t.emptyHistory}
             </p>
           )}
         </div>

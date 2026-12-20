@@ -21,6 +21,7 @@ import {
   fetchSegments,
   submitReview,
 } from "@/lib/api";
+import { PT_BR_APP_STRINGS, PT_BR_CLASS_LABELS } from "@/lib/locales/pt-BR";
 import type {
   DefectProperties,
   DefectsGeoJSON,
@@ -71,12 +72,8 @@ export default function HomePage() {
       setDefects(defs);
       setSegments(segs);
     } catch (err) {
-      const raw = err instanceof Error ? err.message : "Erro ao carregar dados";
-      setError(
-        raw.toLowerCase().includes("fetch")
-          ? "Não foi possível conectar à API local. Verifique se o backend FastAPI está em execução."
-          : raw
-      );
+      const raw = err instanceof Error ? err.message : PT_BR_APP_STRINGS.errorLoadDataFallback;
+      setError(raw.toLowerCase().includes("fetch") ? PT_BR_APP_STRINGS.errorLoadDataOffline : raw);
     } finally {
       setLoadingMap(false);
     }
@@ -89,11 +86,9 @@ export default function HomePage() {
       const items = await fetchReviewQueue(50);
       setReviewItems(items);
     } catch (err) {
-      const raw = err instanceof Error ? err.message : "Erro ao carregar fila HITL";
+      const raw = err instanceof Error ? err.message : PT_BR_APP_STRINGS.errorLoadReviewFallback;
       setError(
-        raw.toLowerCase().includes("fetch")
-          ? "Não foi possível conectar à fila HITL. Verifique se a API FastAPI está ativa."
-          : raw
+        raw.toLowerCase().includes("fetch") ? PT_BR_APP_STRINGS.errorLoadReviewOffline : raw
       );
     } finally {
       setLoadingReview(false);
@@ -185,7 +180,7 @@ export default function HomePage() {
       type: "FeatureCollection",
       metadata: {
         exported_at: new Date().toISOString(),
-        isp_definition: "Índice próprio ViaSight (0-100) — não substitui PCI ASTM D6433",
+        isp_definition: PT_BR_APP_STRINGS.ispDefinitionExport,
         attribution: ["Map data © OpenStreetMap contributors"],
       },
       features: [...filteredDefects.features, ...segments.features],
@@ -196,16 +191,17 @@ export default function HomePage() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `viasight_camada_${new Date().toISOString().slice(0, 10)}.geojson`;
+    a.download = `${PT_BR_APP_STRINGS.exportFilenamePrefix}${new Date().toISOString().slice(0, 10)}.geojson`;
     document.body.appendChild(a);
     a.click();
     a.remove();
     URL.revokeObjectURL(url);
   }, [filteredDefects.features, segments.features]);
 
+  const t = PT_BR_APP_STRINGS;
   const isLoading = tab === "map" ? loadingMap : tab === "review" ? loadingReview : false;
   const statusState = error ? "is-error" : isLoading ? "is-loading" : "is-ready";
-  const statusLabel = error ? "API indisponível" : isLoading ? "Atualizando..." : "Conectado";
+  const statusLabel = error ? t.statusError : isLoading ? t.statusLoading : t.statusReady;
 
   return (
     <div className="app-shell">
@@ -213,11 +209,11 @@ export default function HomePage() {
         <div className="brand">
           <BrandRoadMark size={26} />
           <div className="brand-text">
-            <h1 className="brand-title">ViaSight</h1>
+            <h1 className="brand-title">{t.brandTitle}</h1>
           </div>
         </div>
 
-        <nav className="tabs" aria-label="Áreas de trabalho">
+        <nav className="tabs" aria-label={t.navLabel}>
           <button
             type="button"
             className={`tab-btn ${tab === "map" ? "active" : ""}`}
@@ -225,7 +221,7 @@ export default function HomePage() {
             onClick={() => setTab("map")}
           >
             <MapIcon size={16} />
-            <span>Mapa &amp; ISP</span>
+            <span>{t.tabMap}</span>
             <span className="tab-count">{filteredDefects.features.length}</span>
           </button>
           <button
@@ -235,7 +231,7 @@ export default function HomePage() {
             onClick={() => setTab("review")}
           >
             <ReviewCheckIcon size={16} />
-            <span>Revisão HITL</span>
+            <span>{t.tabReview}</span>
             {reviewItems.length > 0 && <span className="tab-count">{reviewItems.length}</span>}
           </button>
           <button
@@ -245,7 +241,7 @@ export default function HomePage() {
             onClick={() => setTab("predict")}
           >
             <ScanIcon size={16} />
-            <span>Testar Imagem</span>
+            <span>{t.tabPredict}</span>
           </button>
         </nav>
 
@@ -253,7 +249,7 @@ export default function HomePage() {
           <span
             className={`api-status ${statusState}`}
             aria-live="polite"
-            title={`Status da API: ${statusLabel}`}
+            title={`${t.apiStatusTitlePrefix} ${statusLabel}`}
           >
             <span className="api-status-dot" aria-hidden="true" />
             <span className="api-status-text">{statusLabel}</span>
@@ -265,69 +261,80 @@ export default function HomePage() {
             onClick={() => void (tab === "map" ? loadMapData() : loadReview())}
           >
             <RefreshIcon size={14} />
-            <span>Atualizar</span>
+            <span>{t.refreshBtn}</span>
           </button>
         </div>
       </header>
 
       {tab === "map" && (
-        <section className="filter-bar" aria-label="Filtros do mapa">
+        <section className="filter-bar" aria-label={t.filterBarLabel}>
           <div className="filter-group">
             <div className="filter-field">
               <label htmlFor="filter-cls" className="filter-label">
-                Classe
+                {t.filterClassLabel}
               </label>
               <select
                 id="filter-cls"
                 name="cls"
-                aria-label="Filtrar por classe"
+                aria-label={t.filterClassAria}
                 className={`select-control ${clsFilter ? "is-filtered" : ""}`}
                 value={clsFilter}
                 onChange={(e) => setClsFilter(e.target.value)}
               >
-                <option value="">Todas as classes</option>
-                <option value="pothole">D40 · Buraco</option>
-                <option value="crack_alligator">D20 · Trinca jacaré</option>
-                <option value="crack_longitudinal">D00 · Trinca longitudinal</option>
-                <option value="crack_transverse">D10 · Trinca transversal</option>
+                <option value="">{t.filterClassAll}</option>
+                <option value="pothole">
+                  {PT_BR_CLASS_LABELS.pothole.code} · {PT_BR_CLASS_LABELS.pothole.label}
+                </option>
+                <option value="crack_alligator">
+                  {PT_BR_CLASS_LABELS.crack_alligator.code} ·{" "}
+                  {PT_BR_CLASS_LABELS.crack_alligator.label}
+                </option>
+                <option value="crack_longitudinal">
+                  {PT_BR_CLASS_LABELS.crack_longitudinal.code} ·{" "}
+                  {PT_BR_CLASS_LABELS.crack_longitudinal.label}
+                </option>
+                <option value="crack_transverse">
+                  {PT_BR_CLASS_LABELS.crack_transverse.code} ·{" "}
+                  {PT_BR_CLASS_LABELS.crack_transverse.label}
+                </option>
               </select>
             </div>
 
             <div className="filter-field">
               <label htmlFor="filter-status" className="filter-label">
-                Status
+                {t.filterStatusLabel}
               </label>
               <select
                 id="filter-status"
                 name="status"
-                aria-label="Filtrar por status"
+                aria-label={t.filterStatusAria}
                 className={`select-control ${statusFilter ? "is-filtered" : ""}`}
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
               >
-                <option value="">Todos os status</option>
-                <option value="open">Aberto</option>
-                <option value="confirmed">Confirmado</option>
-                <option value="repaired_suspected">Reparo suspeito</option>
+                <option value="">{t.filterStatusAll}</option>
+                <option value="open">{t.filterStatusOpen}</option>
+                <option value="confirmed">{t.filterStatusConfirmed}</option>
+                <option value="repaired_suspected">{t.filterStatusRepaired}</option>
               </select>
             </div>
 
             <div className="filter-field">
               <label htmlFor="filter-severity" className="filter-label">
-                Severidade
+                {t.filterSeverityLabel}
               </label>
               <select
                 id="filter-severity"
                 name="severity"
-                aria-label="Filtrar por severidade"
+                aria-label={t.filterSeverityAria}
                 className={`select-control ${severityFilter ? "is-filtered" : ""}`}
                 value={severityFilter}
                 onChange={(e) => setSeverityFilter(e.target.value as "" | Severity)}
               >
-                <option value="">Todas</option>
-                <option value="high">Alta</option>
-                <option value="medium">Média</option>
-                <option value="low">Baixa</option>
+                <option value="">{t.filterSeverityAll}</option>
+                <option value="high">{t.filterSeverityHigh}</option>
+                <option value="medium">{t.filterSeverityMedium}</option>
+                <option value="low">{t.filterSeverityLow}</option>
               </select>
             </div>
 
@@ -339,14 +346,14 @@ export default function HomePage() {
                 checked={includeSynthetic}
                 onChange={(e) => setIncludeSynthetic(e.target.checked)}
               />
-              Incluir sintéticos
+              {t.includeSyntheticLabel}
             </label>
           </div>
 
           <div className="filter-actions">
             {hasActiveFilters && (
               <button type="button" className="btn btn-accent-subtle" onClick={handleResetFilters}>
-                Limpar filtros
+                {t.clearFiltersBtn}
               </button>
             )}
             <button
@@ -356,7 +363,7 @@ export default function HomePage() {
               onClick={handleExportGeoJSON}
             >
               <DownloadIcon size={14} />
-              Exportar GeoJSON
+              {t.exportGeoJsonBtn}
             </button>
           </div>
         </section>
@@ -375,7 +382,7 @@ export default function HomePage() {
               style={{ height: 30, fontSize: "0.75rem" }}
               onClick={() => void (tab === "map" ? loadMapData() : loadReview())}
             >
-              Tentar novamente
+              {t.retryBtn}
             </button>
             <button
               type="button"
@@ -383,7 +390,7 @@ export default function HomePage() {
               style={{ height: 30, fontSize: "0.75rem" }}
               onClick={() => setError(null)}
             >
-              Dispensar
+              {t.dismissBtn}
             </button>
           </div>
         </div>
@@ -423,8 +430,8 @@ export default function HomePage() {
       </main>
 
       <footer className="footer">
-        <span>Map data © OpenStreetMap contributors · Vector tiles: OpenFreeMap</span>
-        <span>ISP é índice próprio ViaSight (0–100) — não substitui PCI ASTM D6433.</span>
+        <span>{t.footerAttribution}</span>
+        <span>{t.footerIspDisclaimer}</span>
       </footer>
     </div>
   );
