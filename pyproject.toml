@@ -42,7 +42,7 @@ dependencies = [
 [project.optional-dependencies]
 train = [
     "onnxconverter-common>=1.14.0",
-    "rfdetr[onnx]>=1.0.0",
+    "rfdetr[onnx]>=1.13.2",
     "torch>=2.3.0",
 ]
 gpu = [
