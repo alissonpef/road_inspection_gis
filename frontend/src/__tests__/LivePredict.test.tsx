@@ -57,7 +57,18 @@ describe("LivePredict", () => {
         });
       }
       if (url.endsWith("/samples/rdd_japan_01.jpg")) {
-        return new Response(new Blob(["fake-jpg"], { type: "image/jpeg" }), { status: 200 });
+        // Return a same-realm Blob so jsdom's FormData.append accepts it under Node 22
+        return {
+          ok: true,
+          status: 200,
+          blob: async () => new window.Blob(["fake-jpg"], { type: "image/jpeg" }),
+        } as Response;
+      }
+      if (url.includes("/v1/predict/variants")) {
+        return new Response(JSON.stringify({ detectors: [] }), {
+          status: 200,
+          headers: { "Content-Type": "application/json" },
+        });
       }
       if (url.includes("/v1/predict/overlay")) {
         throw new Error("Unexpected duplicate inference request to /v1/predict/overlay");
