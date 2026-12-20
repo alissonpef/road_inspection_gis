@@ -6,7 +6,7 @@ import math
 from dataclasses import dataclass
 
 from asfalto.geo.utm import from_utm_transformer, to_utm_transformer
-from asfalto.schemas.common import BBox
+from asfalto.schemas.primitives import BBox
 
 _MIN_RAY_DOWN_RAD = 0.02
 _MAX_LATERAL_M = 6.0

@@ -12,7 +12,7 @@ import gpxpy
 from shapely.geometry import LineString
 
 from asfalto.geo.utm import to_utm_transformer
-from asfalto.schemas.common import GeoPoint
+from asfalto.schemas.primitives import GeoPoint
 
 _MIN_GPX_POINTS = 2
 

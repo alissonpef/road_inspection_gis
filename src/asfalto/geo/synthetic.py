@@ -9,7 +9,7 @@ from pathlib import Path
 from shapely.geometry import LineString, shape
 
 from asfalto.geo.utm import from_utm_transformer, to_utm_transformer, transform_geometry
-from asfalto.schemas.common import GeoPoint
+from asfalto.schemas.primitives import GeoPoint
 
 
 def load_route_linestring(geojson_path: Path | str) -> LineString:

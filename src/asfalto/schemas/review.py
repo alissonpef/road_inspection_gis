@@ -7,7 +7,7 @@ from typing import Literal
 
 from pydantic import Field, model_validator
 
-from .common import BBox, DefectClass, Strict
+from .primitives import BBox, DefectClass, Strict
 
 
 class ReviewItem(Strict):

@@ -28,7 +28,7 @@ from asfalto.ingest.mapillary import MapillaryIngestConfig, ingest_mapillary_bbo
 from asfalto.ingest.seed import DemoSeedConfig, seed_demo
 from asfalto.ingest.video import VideoIngestRequest, _build_sample_plan, process_video_job
 from asfalto.privacy.anonymizer import _blur_region, apply_privacy_transform, apply_roi_crop
-from asfalto.schemas.common import GeoPoint, GeoSource
+from asfalto.schemas.primitives import GeoPoint, GeoSource
 
 
 class _SessionRecorder:

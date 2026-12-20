@@ -12,7 +12,7 @@ from fastapi.responses import Response
 
 from asfalto.api.deps import get_pipeline, read_and_validate_image
 from asfalto.api.errors import ApiError
-from asfalto.api.helpers import run_timed_prediction
+from asfalto.api.responses import run_timed_prediction
 from asfalto.config import Settings, get_settings
 from asfalto.inference.overlay import render_overlay
 from asfalto.inference.pipeline import InferencePipeline, OnnxDetector

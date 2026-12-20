@@ -9,13 +9,13 @@ from sqlalchemy.orm import Session
 
 from asfalto.api.deps import require_api_key
 from asfalto.api.errors import ApiError
-from asfalto.api.helpers import parse_uuid_or_404
+from asfalto.api.responses import parse_uuid_or_404
 from asfalto.config import Settings, get_settings
 from asfalto.data.classmap import load_class_map
 from asfalto.db.defects_repo import count_active_defect_observations, list_pending_review_rows
 from asfalto.db.models import DefectORM, ObservationORM, ReviewORM
 from asfalto.db.session import get_session
-from asfalto.schemas.common import BBox, DefectClass
+from asfalto.schemas.primitives import BBox, DefectClass
 from asfalto.schemas.review import ReviewDecision, ReviewItem
 
 router = APIRouter(prefix="/v1", tags=["review"])

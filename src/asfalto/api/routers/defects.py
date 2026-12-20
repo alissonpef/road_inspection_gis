@@ -11,7 +11,7 @@ from sqlalchemy.orm import Session
 
 from asfalto.api.deps import parse_bbox_param
 from asfalto.api.errors import ApiError
-from asfalto.api.helpers import build_geojson_collection, parse_uuid_or_404
+from asfalto.api.responses import build_geojson_collection, parse_uuid_or_404
 from asfalto.config import Settings, get_settings
 from asfalto.db.defects_repo import DefectFilter, get_defect_detail, query_defects_bbox
 from asfalto.db.session import get_session

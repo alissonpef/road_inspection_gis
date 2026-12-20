@@ -11,7 +11,7 @@ from typing import Any
 import piexif
 from PIL import Image, UnidentifiedImageError
 
-from asfalto.schemas.common import GeoPoint
+from asfalto.schemas.primitives import GeoPoint
 
 logger = logging.getLogger(__name__)
 _RATIONAL_PAIR_LEN = 2

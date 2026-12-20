@@ -26,7 +26,7 @@ from asfalto.geo.isp import load_isp_config
 from asfalto.geo.projection import project_defect_location
 from asfalto.inference.pipeline import InferencePipeline
 from asfalto.ingest.frame_service import FramePersistInput, persist_frame_and_observations
-from asfalto.schemas.common import GeoPoint, GeoSource
+from asfalto.schemas.primitives import GeoPoint, GeoSource
 from asfalto.schemas.inference import PredictResponse
 
 logger = logging.getLogger(__name__)

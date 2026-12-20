@@ -9,7 +9,7 @@ import numpy as np
 
 from asfalto.inference.overlay import render_overlay
 from asfalto.inference.pipeline import LocalPipelineOptions, classify_severity, load_local_pipeline
-from asfalto.schemas.common import BBox, DefectClass, Severity
+from asfalto.schemas.primitives import BBox, DefectClass, Severity
 
 
 def test_severity_thresholds() -> None:

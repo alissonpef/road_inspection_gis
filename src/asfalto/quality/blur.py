@@ -11,7 +11,7 @@ import numpy as np
 import yaml
 from numpy.typing import NDArray
 
-from asfalto.schemas.common import QualityReport
+from asfalto.schemas.primitives import QualityReport
 
 DEFAULT_QUALITY_CONFIG = Path("configs/quality.yaml")
 _GRAY_NDIM = 2

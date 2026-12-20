@@ -1,6 +1,6 @@
 """Pydantic v2 contracts for Road Inspection GIS."""
 
-from .common import (
+from .primitives import (
     BBox,
     DefectClass,
     DefectStatus,

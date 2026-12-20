@@ -12,7 +12,7 @@ from asfalto.geo.gpx import interpolate_gpx_at_time, parse_gpx, sample_gpx_offse
 from asfalto.geo.projection import estimate_forward_distance_m, project_defect_location
 from asfalto.geo.utm import to_utm_transformer
 from asfalto.privacy.anonymizer import blur_faces_and_plates
-from asfalto.schemas.common import BBox
+from asfalto.schemas.primitives import BBox
 
 
 def test_gpx_parse_interpolate_and_sample(fixtures_dir: Path) -> None:

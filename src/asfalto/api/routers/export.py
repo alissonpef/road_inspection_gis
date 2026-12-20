@@ -16,7 +16,7 @@ from sqlalchemy.orm import Session
 
 from asfalto.api.deps import require_api_key
 from asfalto.api.errors import ApiError
-from asfalto.api.helpers import build_geojson_collection, parse_uuid_or_404, remap_roi_y
+from asfalto.api.responses import build_geojson_collection, parse_uuid_or_404, remap_roi_y
 from asfalto.api.routers.defects import defect_row_to_feature
 from asfalto.api.routers.segments import segment_row_to_feature
 from asfalto.config import Settings, get_settings

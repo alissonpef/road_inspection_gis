@@ -1,4 +1,4 @@
-"""Shared API router helpers: UUID parsing, GeoJSON responses, metrics, and streaming."""
+"""Shared API router response, UUID parsing, metrics, and upload streaming functions."""
 
 from __future__ import annotations
 

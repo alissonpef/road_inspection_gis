@@ -19,7 +19,7 @@ from sqlalchemy.orm import Session
 
 from asfalto.api.deps import get_pipeline, read_and_validate_image, require_api_key
 from asfalto.api.errors import ApiError
-from asfalto.api.helpers import (
+from asfalto.api.responses import (
     parse_uuid_or_404,
     remap_roi_y,
     run_timed_prediction,
@@ -46,7 +46,7 @@ from asfalto.ingest.frame_service import (
     persist_frame_and_observations,
 )
 from asfalto.ingest.video import VideoIngestRequest, process_video_job
-from asfalto.schemas.common import BBox, DefectClass, GeoPoint, GeoSource, Severity, SuperClass
+from asfalto.schemas.primitives import BBox, DefectClass, GeoPoint, GeoSource, Severity, SuperClass
 from asfalto.schemas.inference import Detection, FrameResult
 from asfalto.schemas.inspection import Inspection, InspectionCreate, JobStatus
 

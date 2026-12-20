@@ -17,7 +17,7 @@ from asfalto.config import Settings
 from asfalto.db.models import FrameORM, ObservationORM
 from asfalto.inference.pipeline import InferencePipeline
 from asfalto.privacy.anonymizer import apply_privacy_transform
-from asfalto.schemas.common import GeoPoint, GeoSource
+from asfalto.schemas.primitives import GeoPoint, GeoSource
 from asfalto.schemas.inference import PredictResponse
 
 _WIN_URI_PREFIX_LEN = 3

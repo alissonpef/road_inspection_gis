@@ -15,7 +15,7 @@ from asfalto.data.classmap import DEFAULT_CLASSES_CONFIG, ClassMap, load_class_m
 from asfalto.inference.adapters import RawDet, get_detector_adapter
 from asfalto.inference.session import OrtSessionConfig, create_ort_session, load_model_card
 from asfalto.quality.blur import QualityConfig, assess_quality, load_quality_config
-from asfalto.schemas.common import BBox, DefectClass, QualityReport, Severity, SuperClass
+from asfalto.schemas.primitives import BBox, DefectClass, QualityReport, Severity, SuperClass
 from asfalto.schemas.inference import Detection, PredictResponse
 from asfalto.schemas.model_card import ModelCard
 

@@ -20,7 +20,7 @@ from sqlalchemy.exc import OperationalError
 
 from asfalto.api import deps
 from asfalto.api.errors import ApiError
-from asfalto.api.helpers import remap_roi_y, stream_upload_to_file
+from asfalto.api.responses import remap_roi_y, stream_upload_to_file
 from asfalto.api.main import create_app
 from asfalto.config import Settings, get_settings
 from asfalto.db.models import InspectionORM

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pydantic import Field
 
-from .common import (
+from .primitives import (
     BBox,
     DefectClass,
     GeoPoint,

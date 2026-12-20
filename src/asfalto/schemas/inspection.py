@@ -7,7 +7,7 @@ from typing import Literal
 
 from pydantic import Field
 
-from .common import GeoSource, Strict
+from .primitives import GeoSource, Strict
 
 
 class InspectionCreate(Strict):

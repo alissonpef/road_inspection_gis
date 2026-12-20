@@ -6,7 +6,7 @@ from typing import Literal
 
 from pydantic import Field
 
-from .common import Strict
+from .primitives import Strict
 
 
 class ModelCard(Strict):

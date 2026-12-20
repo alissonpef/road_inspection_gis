@@ -8,7 +8,7 @@ from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
 from asfalto.api.errors import ApiError
-from asfalto.api.helpers import parse_uuid_or_404
+from asfalto.api.responses import parse_uuid_or_404
 from asfalto.db.models import JobORM
 from asfalto.db.session import get_session
 from asfalto.schemas.inspection import JobStatus

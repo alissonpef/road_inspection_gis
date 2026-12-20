@@ -1,4 +1,4 @@
-"""Common domain enums and base value objects."""
+"""Domain primitive enums and base value objects."""
 
 from __future__ import annotations
 
