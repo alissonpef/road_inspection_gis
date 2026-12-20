@@ -1,15 +1,15 @@
 {
   "type": "FeatureCollection",
   "metadata": {
-    "name": "Rota Demo Sintetica — Av. Paulista (Sao Paulo, BR)",
-    "license": "ODbL (geometria aproximada para demonstracao sintetica)",
+    "name": "Synthetic Demo Route — Av. Paulista (Sao Paulo, BR)",
+    "license": "ODbL (approximate geometry for synthetic demonstration)",
     "synthetic": true
   },
   "features": [
     {
       "type": "Feature",
       "properties": {
-        "name": "Av. Paulista — Trecho Demo (~1.2 km)",
+        "name": "Av. Paulista — Demo Segment (~1.2 km)",
         "road_type": "primary"
       },
       "geometry": {
