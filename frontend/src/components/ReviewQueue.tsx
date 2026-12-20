@@ -4,7 +4,7 @@ import React, { useCallback, useEffect, useState } from "react";
 import { CheckIcon, CloseIcon, ImageOffIcon, MapIcon, RefreshIcon } from "@/components/Icons";
 import { API_BASE } from "@/lib/api";
 import { formatCoords, formatDateTimeBR, formatScore, getDefectMeta } from "@/lib/domain";
-import { PT_BR_REVIEW_STRINGS } from "@/lib/locales/pt-BR";
+import { REVIEW_STRINGS } from "@/lib/locales";
 import type { DefectClass, ReviewDecisionPayload, ReviewItem } from "@/lib/types";
 
 const RELABEL_KEYS: Record<string, DefectClass> = {
@@ -25,13 +25,13 @@ interface ReviewQueueProps {
 
 export function ReviewQueue({
   items,
-  reviewer = PT_BR_REVIEW_STRINGS.defaultReviewer,
+  reviewer = REVIEW_STRINGS.defaultReviewer,
   loading = false,
   onRefresh,
   onBackToMap,
   onDecision,
 }: ReviewQueueProps) {
-  const t = PT_BR_REVIEW_STRINGS;
+  const t = REVIEW_STRINGS;
   const [index, setIndex] = useState(0);
   const [busy, setBusy] = useState(false);
   const [imgFailed, setImgFailed] = useState(false);

@@ -1,12 +1,13 @@
 import type { SegmentsGeoJSON } from "@/lib/types";
 import {
-  PT_BR_CLASS_LABELS,
-  PT_BR_GEO_SOURCE_LABELS,
-  PT_BR_QUALITY_REASON_LABELS,
-  PT_BR_REVIEW_STATUS_LABELS,
-  PT_BR_SEVERITY_LABELS,
-  PT_BR_STATUS_LABELS,
-} from "@/lib/locales/pt-BR";
+  CLASS_LABELS,
+  GEO_SOURCE_TEXT_LABELS,
+  INTL_LOCALE,
+  QUALITY_REASON_TEXT_LABELS,
+  REVIEW_STATUS_TEXT_LABELS,
+  SEVERITY_LABELS,
+  STATUS_LABELS,
+} from "@/lib/locales";
 
 export type BadgeTone = "danger" | "warning" | "success" | "info" | "neutral";
 
@@ -27,7 +28,7 @@ const DEFECT_CLASS_STYLE: Record<string, { color: string; softBg: string }> = {
 };
 
 export function getDefectMeta(cls: string): ClassMeta {
-  const textMeta = PT_BR_CLASS_LABELS[cls];
+  const textMeta = CLASS_LABELS[cls];
   const style = DEFECT_CLASS_STYLE[cls];
   if (textMeta && style) {
     return { ...textMeta, ...style };
@@ -42,29 +43,29 @@ export function getDefectMeta(cls: string): ClassMeta {
 }
 
 export const SEVERITY_META: Record<string, { label: string; tone: BadgeTone; rank: number }> = {
-  high: { label: PT_BR_SEVERITY_LABELS.high, tone: "danger", rank: 3 },
-  medium: { label: PT_BR_SEVERITY_LABELS.medium, tone: "warning", rank: 2 },
-  low: { label: PT_BR_SEVERITY_LABELS.low, tone: "neutral", rank: 1 },
+  high: { label: SEVERITY_LABELS.high, tone: "danger", rank: 3 },
+  medium: { label: SEVERITY_LABELS.medium, tone: "warning", rank: 2 },
+  low: { label: SEVERITY_LABELS.low, tone: "neutral", rank: 1 },
 };
 
 export const STATUS_META: Record<string, { label: string; tone: BadgeTone }> = {
-  open: { label: PT_BR_STATUS_LABELS.open, tone: "warning" },
-  confirmed: { label: PT_BR_STATUS_LABELS.confirmed, tone: "info" },
-  rejected: { label: PT_BR_STATUS_LABELS.rejected, tone: "neutral" },
-  repaired_suspected: { label: PT_BR_STATUS_LABELS.repaired_suspected, tone: "success" },
+  open: { label: STATUS_LABELS.open, tone: "warning" },
+  confirmed: { label: STATUS_LABELS.confirmed, tone: "info" },
+  rejected: { label: STATUS_LABELS.rejected, tone: "neutral" },
+  repaired_suspected: { label: STATUS_LABELS.repaired_suspected, tone: "success" },
 };
 
 export const REVIEW_STATUS_LABELS: Record<string, { label: string; tone: BadgeTone }> = {
-  pending: { label: PT_BR_REVIEW_STATUS_LABELS.pending, tone: "warning" },
-  accepted: { label: PT_BR_REVIEW_STATUS_LABELS.accepted, tone: "success" },
-  rejected: { label: PT_BR_REVIEW_STATUS_LABELS.rejected, tone: "neutral" },
-  relabeled: { label: PT_BR_REVIEW_STATUS_LABELS.relabeled, tone: "info" },
-  auto_accepted: { label: PT_BR_REVIEW_STATUS_LABELS.auto_accepted, tone: "success" },
+  pending: { label: REVIEW_STATUS_TEXT_LABELS.pending, tone: "warning" },
+  accepted: { label: REVIEW_STATUS_TEXT_LABELS.accepted, tone: "success" },
+  rejected: { label: REVIEW_STATUS_TEXT_LABELS.rejected, tone: "neutral" },
+  relabeled: { label: REVIEW_STATUS_TEXT_LABELS.relabeled, tone: "info" },
+  auto_accepted: { label: REVIEW_STATUS_TEXT_LABELS.auto_accepted, tone: "success" },
 };
 
-export const GEO_SOURCE_LABELS = PT_BR_GEO_SOURCE_LABELS;
+export const GEO_SOURCE_LABELS = GEO_SOURCE_TEXT_LABELS;
 
-export const QUALITY_REASON_LABELS = PT_BR_QUALITY_REASON_LABELS;
+export const QUALITY_REASON_LABELS = QUALITY_REASON_TEXT_LABELS;
 
 export const ISP_COLORS: Record<"good" | "fair" | "poor", string> = {
   good: "#1f7a4c",
@@ -88,7 +89,7 @@ export function formatDateTimeBR(iso: string | null | undefined): string {
   if (!iso) return "—";
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return iso;
-  return new Intl.DateTimeFormat("pt-BR", {
+  return new Intl.DateTimeFormat(INTL_LOCALE, {
     day: "2-digit",
     month: "2-digit",
     year: "2-digit",

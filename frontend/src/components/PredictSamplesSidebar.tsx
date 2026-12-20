@@ -2,7 +2,7 @@
 
 import React, { useRef, useState } from "react";
 import { DownloadIcon, UploadIcon } from "@/components/Icons";
-import { PT_BR_PREDICT_STRINGS } from "@/lib/locales/pt-BR";
+import { PREDICT_STRINGS, getSampleLabel } from "@/lib/locales";
 import type { BlindSample } from "@/lib/types";
 
 interface PredictSamplesSidebarProps {
@@ -22,7 +22,7 @@ export function PredictSamplesSidebar({
 }: PredictSamplesSidebarProps) {
   const [dragging, setDragging] = useState(false);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
-  const t = PT_BR_PREDICT_STRINGS;
+  const t = PREDICT_STRINGS;
 
   return (
     <aside className="predict-sidebar" aria-label={t.sidebarLabel}>
@@ -80,6 +80,7 @@ export function PredictSamplesSidebar({
         <div className="sample-grid">
           {samples.map((sample) => {
             const isSelected = activeSampleId === sample.id;
+            const sampleLabel = getSampleLabel(sample.id, sample.label);
             return (
               <div key={sample.id} className={`sample-item ${isSelected ? "is-selected" : ""}`}>
                 <button
@@ -88,14 +89,9 @@ export function PredictSamplesSidebar({
                   disabled={running}
                   onClick={() => onSelectSample(sample)}
                 >
-                  <img
-                    src={sample.url}
-                    alt={sample.label}
-                    className="sample-thumb"
-                    loading="lazy"
-                  />
+                  <img src={sample.url} alt={sampleLabel} className="sample-thumb" loading="lazy" />
                   <span className="sample-info">
-                    <span className="sample-name">{sample.label}</span>
+                    <span className="sample-name">{sampleLabel}</span>
                     <span className="sample-meta mono">
                       {sample.width}×{sample.height} · {sample.size_kb} KB
                     </span>
@@ -106,7 +102,7 @@ export function PredictSamplesSidebar({
                   download={sample.filename}
                   className="sample-dl-link"
                   title={`${t.downloadPrefix} ${sample.filename}`}
-                  aria-label={`${t.downloadSamplePrefix} ${sample.label}`}
+                  aria-label={`${t.downloadSamplePrefix} ${sampleLabel}`}
                 >
                   <DownloadIcon size={13} />
                 </a>

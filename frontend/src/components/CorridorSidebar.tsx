@@ -10,7 +10,7 @@ import {
   formatScore,
   getDefectMeta,
 } from "@/lib/domain";
-import { PT_BR_MAP_STRINGS } from "@/lib/locales/pt-BR";
+import { MAP_STRINGS } from "@/lib/locales";
 import type {
   DefectProperties,
   DefectsGeoJSON,
@@ -83,7 +83,7 @@ export function CorridorSidebar({
   const fairPct = classifiedTotal > 0 ? (corridor.fair / classifiedTotal) * 100 : 0;
   const poorPct = classifiedTotal > 0 ? (corridor.poor / classifiedTotal) * 100 : 0;
 
-  const t = PT_BR_MAP_STRINGS;
+  const t = MAP_STRINGS;
   return (
     <>
       <div className="rail-section">

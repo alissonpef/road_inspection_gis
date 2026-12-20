@@ -3,7 +3,7 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { CrosshairIcon, MinusIcon, PlusIcon } from "@/components/Icons";
 import { CLASS_COLORS, ISP_COLORS } from "@/lib/domain";
-import { PT_BR_MAP_STRINGS } from "@/lib/locales/pt-BR";
+import { MAP_STRINGS } from "@/lib/locales";
 import type {
   DefectProperties,
   DefectsGeoJSON,
@@ -278,7 +278,7 @@ export function RoadMapCanvas({
     }
   }, [showSegments, showDefects]);
 
-  const t = PT_BR_MAP_STRINGS;
+  const t = MAP_STRINGS;
   return (
     <div className="map-stage">
       <div

@@ -13,7 +13,7 @@ import {
   formatScore,
   getDefectMeta,
 } from "@/lib/domain";
-import { PT_BR_DRAWER_STRINGS } from "@/lib/locales/pt-BR";
+import { DRAWER_STRINGS } from "@/lib/locales";
 import type { DefectProperties, GeoFeature, PointGeom } from "@/lib/types";
 
 interface DefectDrawerProps {
@@ -44,7 +44,7 @@ export function DefectDrawer({ defect, onClose, loadingDetail = false }: DefectD
 
   if (!defect) return null;
 
-  const t = PT_BR_DRAWER_STRINGS;
+  const t = DRAWER_STRINGS;
   const p = defect.properties;
   const meta = getDefectMeta(p.cls);
   const sev = SEVERITY_META[p.max_severity] ?? { label: p.max_severity, tone: "neutral" };

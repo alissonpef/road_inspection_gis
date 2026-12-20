@@ -6,7 +6,7 @@ import { PredictOverlayCanvas } from "@/components/PredictOverlayCanvas";
 import { PredictSamplesSidebar } from "@/components/PredictSamplesSidebar";
 import { type ModelVariant, fetchPredictVariants, predictImage } from "@/lib/api";
 import { QUALITY_REASON_LABELS, SEVERITY_META, formatScore, getDefectMeta } from "@/lib/domain";
-import { PT_BR_PREDICT_STRINGS } from "@/lib/locales/pt-BR";
+import { PREDICT_STRINGS, getSampleLabel } from "@/lib/locales";
 import type { BlindSample, PredictResponse } from "@/lib/types";
 
 type ViewMode = "overlay" | "original" | "split";
@@ -86,7 +86,11 @@ export function LivePredict() {
         const res = await fetch(sample.url);
         if (!res.ok) throw new Error(`Failed to load sample ${sample.filename}`);
         const blob = await res.blob();
-        setActiveFile({ blob, name: sample.filename, label: sample.label });
+        setActiveFile({
+          blob,
+          name: sample.filename,
+          label: getSampleLabel(sample.id, sample.label),
+        });
         await runInference(blob, sample.filename, threshold);
       } catch (err) {
         setRunning(false);
@@ -113,7 +117,7 @@ export function LivePredict() {
       Object.values(result.timings_ms).reduce((acc, v) => acc + v, 0))
     : null;
 
-  const t = PT_BR_PREDICT_STRINGS;
+  const t = PREDICT_STRINGS;
   const detections = result?.detections ?? [];
 
   return (

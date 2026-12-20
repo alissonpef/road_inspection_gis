@@ -21,7 +21,7 @@ import {
   fetchSegments,
   submitReview,
 } from "@/lib/api";
-import { PT_BR_APP_STRINGS, PT_BR_CLASS_LABELS } from "@/lib/locales/pt-BR";
+import { APP_STRINGS, CLASS_LABELS } from "@/lib/locales";
 import type {
   DefectProperties,
   DefectsGeoJSON,
@@ -72,8 +72,8 @@ export default function HomePage() {
       setDefects(defs);
       setSegments(segs);
     } catch (err) {
-      const raw = err instanceof Error ? err.message : PT_BR_APP_STRINGS.errorLoadDataFallback;
-      setError(raw.toLowerCase().includes("fetch") ? PT_BR_APP_STRINGS.errorLoadDataOffline : raw);
+      const raw = err instanceof Error ? err.message : APP_STRINGS.errorLoadDataFallback;
+      setError(raw.toLowerCase().includes("fetch") ? APP_STRINGS.errorLoadDataOffline : raw);
     } finally {
       setLoadingMap(false);
     }
@@ -86,10 +86,8 @@ export default function HomePage() {
       const items = await fetchReviewQueue(50);
       setReviewItems(items);
     } catch (err) {
-      const raw = err instanceof Error ? err.message : PT_BR_APP_STRINGS.errorLoadReviewFallback;
-      setError(
-        raw.toLowerCase().includes("fetch") ? PT_BR_APP_STRINGS.errorLoadReviewOffline : raw
-      );
+      const raw = err instanceof Error ? err.message : APP_STRINGS.errorLoadReviewFallback;
+      setError(raw.toLowerCase().includes("fetch") ? APP_STRINGS.errorLoadReviewOffline : raw);
     } finally {
       setLoadingReview(false);
     }
@@ -180,7 +178,7 @@ export default function HomePage() {
       type: "FeatureCollection",
       metadata: {
         exported_at: new Date().toISOString(),
-        isp_definition: PT_BR_APP_STRINGS.ispDefinitionExport,
+        isp_definition: APP_STRINGS.ispDefinitionExport,
         attribution: ["Map data © OpenStreetMap contributors"],
       },
       features: [...filteredDefects.features, ...segments.features],
@@ -191,14 +189,14 @@ export default function HomePage() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `${PT_BR_APP_STRINGS.exportFilenamePrefix}${new Date().toISOString().slice(0, 10)}.geojson`;
+    a.download = `${APP_STRINGS.exportFilenamePrefix}${new Date().toISOString().slice(0, 10)}.geojson`;
     document.body.appendChild(a);
     a.click();
     a.remove();
     URL.revokeObjectURL(url);
   }, [filteredDefects.features, segments.features]);
 
-  const t = PT_BR_APP_STRINGS;
+  const t = APP_STRINGS;
   const isLoading = tab === "map" ? loadingMap : tab === "review" ? loadingReview : false;
   const statusState = error ? "is-error" : isLoading ? "is-loading" : "is-ready";
   const statusLabel = error ? t.statusError : isLoading ? t.statusLoading : t.statusReady;
@@ -283,19 +281,16 @@ export default function HomePage() {
               >
                 <option value="">{t.filterClassAll}</option>
                 <option value="pothole">
-                  {PT_BR_CLASS_LABELS.pothole.code} · {PT_BR_CLASS_LABELS.pothole.label}
+                  {CLASS_LABELS.pothole.code} · {CLASS_LABELS.pothole.label}
                 </option>
                 <option value="crack_alligator">
-                  {PT_BR_CLASS_LABELS.crack_alligator.code} ·{" "}
-                  {PT_BR_CLASS_LABELS.crack_alligator.label}
+                  {CLASS_LABELS.crack_alligator.code} · {CLASS_LABELS.crack_alligator.label}
                 </option>
                 <option value="crack_longitudinal">
-                  {PT_BR_CLASS_LABELS.crack_longitudinal.code} ·{" "}
-                  {PT_BR_CLASS_LABELS.crack_longitudinal.label}
+                  {CLASS_LABELS.crack_longitudinal.code} · {CLASS_LABELS.crack_longitudinal.label}
                 </option>
                 <option value="crack_transverse">
-                  {PT_BR_CLASS_LABELS.crack_transverse.code} ·{" "}
-                  {PT_BR_CLASS_LABELS.crack_transverse.label}
+                  {CLASS_LABELS.crack_transverse.code} · {CLASS_LABELS.crack_transverse.label}
                 </option>
               </select>
             </div>

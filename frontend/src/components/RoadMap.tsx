@@ -3,7 +3,7 @@
 import React from "react";
 import { CorridorSidebar } from "@/components/CorridorSidebar";
 import { RoadMapCanvas } from "@/components/RoadMapCanvas";
-import { PT_BR_MAP_STRINGS } from "@/lib/locales/pt-BR";
+import { MAP_STRINGS } from "@/lib/locales";
 import type {
   DefectProperties,
   DefectsGeoJSON,
@@ -42,7 +42,7 @@ export function RoadMap({
         onSelectDefect={onSelectDefect}
       />
 
-      <aside className="inspector-rail" aria-label={PT_BR_MAP_STRINGS.railLabel}>
+      <aside className="inspector-rail" aria-label={MAP_STRINGS.railLabel}>
         {drawerContent ?? (
           <CorridorSidebar
             defects={defects}
