@@ -225,39 +225,23 @@ Testes de integração que exigem PostGIS rodam com `pytest -m integration` (aut
 ├── configs/                # Alembic, classes, severidade, qualidade, ISP, splits e configs de treino (YAML)
 ├── docker/                 # Dockerfiles multi-stage e compose stack (PostGIS, MLflow, API, Frontend)
 ├── docs/
-│   ├── adr/                # Architecture Decision Records (0001..0007)
+│   ├── adr/                # Architecture Decision Records (0001..0008)
 │   ├── assets/             # Capturas de tela e slideshow GIF usados no README
 │   ├── benchmarks/         # Comparativos de modelos detectores
 │   ├── guides/             # Guias de datasets e modelos
 │   └── architecture.md     # Mapa de módulos e fluxo ponta a ponta
 ├── frontend/               # Console web ViaSight em Next.js 15 + MapLibre GL JS (ADR 0006)
+├── models/detectors/       # Pesos ONNX rastreados via Git LFS (ADR 0008)
 ├── scripts/                # Utilitários shell e scripts de preparo/treino DGX
 ├── src/asfalto/            # Pacote principal (api, geo, inference, db, ingest, data, eval, export, mlops, privacy, quality, training, bench)
 ├── tests/                  # Testes unitários, de integração e fixtures sintéticas compactas
 ├── third_party/            # Baseline AGPL isolado (ultralytics)
-├── AGENTS.md               # Regras de engenharia e ponteiros de contexto para agentes
-├── CLAUDE.md               # Ponteiro para AGENTS.md (Claude Code)
 ├── MODEL_CARD.md           # Card do modelo asfalto-detector
+├── SECURITY.md             # Política de segurança e divulgação responsável
 ├── THIRD_PARTY_LICENSES.md # Registro de licenças de terceiros
 ├── .env.example            # Template de variáveis de ambiente
 ├── LICENSE                 # Licença Apache 2.0
 └── README.md               # Documentação principal do projeto
-```
-
-### Configuração de Agentes (Antigravity & Claude Code)
-
-- **Antigravity (AGY):** descobre `AGENTS.md` e skills automaticamente.
-- **Claude Code:** lê `CLAUDE.md` (`@AGENTS.md`) automaticamente. Caso utilize `.agents/skills/`, você pode criar um link local (ignorado pelo Git):
-
-```powershell
-# Windows (PowerShell — Junction, sem necessidade de admin)
-New-Item -ItemType Directory -Force .claude | Out-Null
-New-Item -ItemType Junction -Path .claude\skills -Target (Resolve-Path .agents\skills)
-```
-
-```bash
-# macOS / Linux
-mkdir -p .claude && ln -s ../.agents/skills .claude/skills
 ```
 
 ### Documentação Adicional
